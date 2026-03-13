@@ -1,0 +1,231 @@
+#settings-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  bottom: 0px;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  background-color: #17181b;
+  color: #f1f1f1;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+  z-index: 10000;
+  border-radius: 8px;
+  height: fit-content;
+  border: 1px solid #555;
+  width: 360px;
+}
+
+#check-wallets-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  bottom: 0px;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  background-color: #17181b;
+  color: #f1f1f1;
+  padding: 10px 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+  z-index: 10000;
+  border-radius: 8px;
+  height: fit-content;
+  border: 1px solid #555;
+
+  #walletsTextArea {
+    width: 350px;
+    height: 300px;
+    resize: none;
+    padding: 5px;
+    font-size: 12px;
+    color: #f1f1f1;
+    background-color: #222327ff;
+  }
+}
+
+#dev-tokens-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  bottom: 0px;
+  left: 90%;
+  transform: translate(-50%, -50%);
+  background-color: #17181b;
+  color: #f1f1f1;
+  padding: 10px 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+  z-index: 10000;
+  border-radius: 8px;
+  height: fit-content;
+  border: 1px solid #555;
+}
+
+.modal-content {
+  padding: 10px 15px;
+  position: relative;
+}
+
+.close-modal-btn {
+  border: 1px solid #555;
+  border-radius: 100%;
+  background-color: #222327ff;
+  padding: 5px;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  height: 24px;
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: #f1f1f1;
+}
+
+.input-group {
+  align-items: center;
+  font-size: 12px;
+  padding-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  display: flex;
+  justify-content: start;
+}
+
+.input-group-label {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.input-group input {
+  /* flex-grow: 1; */
+  padding: 2px 5px !important;
+  background-color: #222327ff;
+  color: #f1f1f1;
+  border: 1px solid #555;
+  border-radius: 4px;
+  width: 100%;
+  font-size: 11px;
+}
+
+select {
+  padding: 2px 5px !important;
+  background-color: #222327ff;
+  color: #f1f1f1;
+  border: 1px solid #555;
+  border-radius: 4px;
+  width: 100px;
+  font-size: 9px;
+}
+
+#analyze-section {
+  border-top: 1px solid #555555ff;
+  font-size: 12px;
+  color: #f1f1f1;
+  padding: 10px 0px 0px 0px;
+  margin-top: 5px;
+}
+
+table.custom-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+}
+
+.green {
+  color: rgb(160, 235, 170);
+}
+
+.red {
+  color: #ff9ea8;
+}
+
+.w-50 {
+  width: 50%;
+}
+
+.css-3j4t95 {
+  color: #d3d3d3ff;
+}
+
+.css-1q6ah3o {
+  color: #c7c7c7ff !important;
+}
+
+.css-1qxtz39 {
+  color: #c7c7c7ff !important;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0.7;
+  }
+}
+
+.action-btn-section {
+  display: flex;
+  gap: 4px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.action-btn:hover {
+  background: #333;
+  color: #ffffff;
+}
+
+#filter-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(161, 161, 161, 0.08);
+  width: auto;
+  font-size: 14px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Filter Button Section */
+.filter-btn-section {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  gap: 10px;
+  border-top: 1px solid rgb(51, 51, 51);
+}
+
+/* Platform Image Selection Styles */
+.platform-image-wrapper {
+  border: 2px solid rgba(170, 170, 170, 0.4);
+  border-radius: 4px;
+}
+
+.platform-image-wrapper.platform-selected {
+  border: 2px solid #4a9eff;
+  background-color: rgba(74, 158, 255, 0.1);
+}
+
+.platform-image-wrapper:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}

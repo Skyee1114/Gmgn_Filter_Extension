@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Gmgn Helper (SOL + BSC)",
+  "version": "1.0.1",
+  "description": "Enhanced GMGN platform helper for Solana and BSC with optimized performance",
+  "permissions": [
+    "scripting",
+    "notifications",
+    "clipboardRead",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gmgn.ai/sol/*",
+    "https://gmgn.ai/bsc/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GMGN Helper (SOL + BSC)"
+  },
+  "icons": {
+    "16": "images/icon.png",
+    "48": "images/icon.png",
+    "128": "images/icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gmgn.ai/sol/*",
+        "https://gmgn.ai/bsc/*"
+      ],
+      "js": [
+        "utils.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "images/icon.png",
+        "images/logo.png",
+        "images/logo-white.png",
+        "images/check.png",
+        "images/block.png"
+      ],
+      "matches": [
+        "https://gmgn.ai/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
