@@ -426,11 +426,11 @@ const updateUIForTokens = async (
   launchpadInfo,
 ) => {
   const targetTr = document
-    .querySelector(`a.css-1ahnstt[href*="${tokenAddress}"]`)
+    .querySelector(`a[href*="${tokenAddress}"]`)
     .closest("tr.g-table-row");
   if (!targetTr) return;
 
-  const link = targetTr.querySelector("a.css-1ahnstt");
+  const link = targetTr.querySelector("a");
 
   const buyPoints = activities.filter((act) => {
     if (act.event_type == "buy") return act;
@@ -658,7 +658,7 @@ const updateUIForTokens = async (
   }
 
   const targetDiv = targetTr.querySelector(
-    "a.css-1ahnstt>div:nth-child(2)>div:nth-child(2)>div>div:nth-child(1)",
+    "td:nth-child(1)>a>div:nth-child(2)>div:nth-child(2)>div>div:nth-child(1)",
   );
 
   const newCustomDiv = document.createElement("div");
@@ -727,7 +727,7 @@ const updateUIForTokens = async (
 
   // Show Created At Time
   const targetDiv1 = targetTr.querySelector(
-    "a.css-1ahnstt>div:nth-child(2)>div:nth-child(2)>div",
+    "td:nth-child(1)>a>div:nth-child(2)>div:nth-child(2)>div",
   );
 
   // Create the new div if it doesn't exist
@@ -757,17 +757,18 @@ const updateUIForTokens = async (
   // ***************  Show Target Address  ***************
   if (makerAddress === myWallet) {
     const targetInfo = await getTargetInfoForOneTrade(tokenAddress);
-    console.log("Target info:", targetInfo);
-    // Add a new hyperlink with targetaddress of targetifno
-    const newLink = document.createElement("a");
-    newLink.href = `https://gmgn.ai/${CHAIN}/address/${targetInfo.targetAddress}`;
-    newLink.target = "_blank";
-    // Show only 4 letter of first and last of targetaddress
-    newLink.textContent =
-      CHAIN === "bsc"
-        ? `${targetInfo.targetAddress.slice(2, 6)}`
-        : `${targetInfo.targetAddress.slice(0, 4)}`;
-    newCustomDiv1.appendChild(newLink);
+    if (targetInfo) {
+      // Add a new hyperlink with targetaddress of targetifno
+      const newLink = document.createElement("a");
+      newLink.href = `https://gmgn.ai/${CHAIN}/address/${targetInfo.targetAddress}`;
+      newLink.target = "_blank";
+      // Show only 4 letter of first and last of targetaddress
+      newLink.textContent =
+        CHAIN === "bsc"
+          ? `${targetInfo.targetAddress.slice(2, 6)}`
+          : `${targetInfo.targetAddress.slice(0, 4)}`;
+      newCustomDiv1.appendChild(newLink);
+    }
   }
   // ***************  End Show Target Address  ***************
 
@@ -1162,9 +1163,24 @@ function drawFilterModal() {
 
   function addDoublePressHandler() {
     let lastKeyPressTime = 0; // To store the time of the last key press
+    let lastCtrlCPressTime = 0; // For Ctrl+Double-C (copy ATH)
     const doublePressDelay = 300; // Time in milliseconds to consider it a double press
 
     document.addEventListener("keydown", function (event) {
+      // Ctrl+Double-C: copy ATH to clipboard
+      if ((event.key === "c" || event.key === "C") && event.ctrlKey) {
+        const currentTime = new Date().getTime();
+        if (currentTime - lastCtrlCPressTime <= doublePressDelay) {
+          if (
+            window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)
+          ) {
+            event.preventDefault();
+            copyFilteredTokensWithHATH();
+          }
+        }
+        lastCtrlCPressTime = currentTime;
+      }
+
       // Check if the pressed key is 'B'
       if (event.key === "b" || event.key === "B") {
         const currentTime = new Date().getTime(); // Get the current time
@@ -2285,7 +2301,7 @@ const getTargetDescription = async () => {
         settingJson = parseSettingString(setting);
       } else {
         console.error(
-          "Failed to fetch blacklist tokens:",
+          "Failed to fetch target description:",
           response?.error || "Unknown error",
         );
       }
@@ -2312,7 +2328,6 @@ const getTargetInfoForOneTrade = (tokenAddress) => {
           return;
         }
         if (response && response.success) {
-          console.log("Target info for one trade:", response.data);
           resolve(response.data);
         } else {
           console.error(
