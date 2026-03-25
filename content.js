@@ -1433,6 +1433,7 @@ function makeDraggable(element) {
 }
 
 const filterTrades = () => {
+  console.log("filterTrades");
   const showDevToken = document.getElementById("show-dev-tokens").checked;
   const showOnlyFilteredTrade =
     document.getElementById("show-only-filtered-trade")?.checked ?? true;
@@ -1462,6 +1463,7 @@ const filterTrades = () => {
   saveFilterValues();
 
   const tokenList = document.querySelectorAll("tr.g-table-row");
+  console.log("tokenList", tokenList);
 
   const setFilteredOut = (el) => {
     if (showOnlyFilteredTrade) {
@@ -1477,8 +1479,7 @@ const filterTrades = () => {
     list.style.removeProperty("opacity");
     list.dataset.filtered = "false";
 
-    const link = list.querySelector("a.css-1ahnstt");
-
+    const link = list.querySelector("td:nth-child(1)>a");
     if (link) {
       // Parse the URL to get the token address
       const url = new URL(link.href);
@@ -1678,7 +1679,6 @@ const getFilteredInRows = () => {
 
 const copyFilteredTokensWithHATH = async () => {
   const tokenList = getFilteredInRows();
-
   const filteredTokens = [];
 
   await Promise.all(
@@ -1687,7 +1687,7 @@ const copyFilteredTokensWithHATH = async () => {
       .map(async (list) => {
         // Check if token has H-ATH data by looking for "H PNL" text in the sell   column (9th column)
         const sellTd = list.querySelector("td:nth-child(9)");
-        const link = list.querySelector("a.css-1ahnstt");
+        const link = list.querySelector("td:nth-child(1)>a");
         if (!sellTd || !link) return;
         const tokenAddress = link.href.split("?")[0].split("/").pop();
 
@@ -1700,7 +1700,7 @@ const copyFilteredTokensWithHATH = async () => {
 
         // Extract token name from link or tradedTokens
         const tokenName = link.querySelector(
-          "div:nth-child(2) > div:nth-child(2) > div div.css-t93411",
+          "div:nth-child(2) > div:nth-child(2) > div > div:nth-child(1) > div",
         ).textContent;
 
         // Use data already in Sell TD (A PNL / H PNL lines) — no Mcandles API call
