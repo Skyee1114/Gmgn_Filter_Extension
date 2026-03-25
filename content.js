@@ -425,9 +425,10 @@ const updateUIForTokens = async (
   hMCCandles,
   launchpadInfo,
 ) => {
-  const targetTr = document
-    .querySelector(`a[href*="${tokenAddress}"]`)
-    .closest("tr.g-table-row");
+  const targetTrs = document.querySelectorAll("tr.g-table-row");
+  const targetTr = Array.from(targetTrs).find((tr) =>
+    tr.querySelector(`a[href*="${tokenAddress}"]`),
+  );
   if (!targetTr) return;
 
   const link = targetTr.querySelector("a");
