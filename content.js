@@ -9,7 +9,6 @@ let USERNAME =
   localStorage.getItem("copyTargetInfoMyName") ||
   (localStorage.getItem("copyTargetInfoUsername") || "").toLowerCase() ||
   "";
-let myWallet = null;
 
 const FILTERED_OUT_OPACITY = "0.5";
 
@@ -754,24 +753,6 @@ const updateUIForTokens = async (
     const newP = createNewPElement(text, "11px", "#D6D6D6FF");
     newCustomDiv1.appendChild(newP);
   }
-
-  // ***************  Show Target Address  ***************
-  if (makerAddress === myWallet) {
-    const targetInfo = await getTargetInfoForOneTrade(tokenAddress);
-    if (targetInfo) {
-      // Add a new hyperlink with targetaddress of targetifno
-      const newLink = document.createElement("a");
-      newLink.href = `https://gmgn.ai/${CHAIN}/address/${targetInfo.targetAddress}`;
-      newLink.target = "_blank";
-      // Show only 4 letter of first and last of targetaddress
-      newLink.textContent =
-        CHAIN === "bsc"
-          ? `${targetInfo.targetAddress.slice(2, 6)}`
-          : `${targetInfo.targetAddress.slice(0, 4)}`;
-      newCustomDiv1.appendChild(newLink);
-    }
-  }
-  // ***************  End Show Target Address  ***************
 
   if (firstBuyPoint && lastSellPoint) {
     const holdingDurationTd = targetTr.querySelector("td:nth-child(7)");
@@ -1978,7 +1959,7 @@ const openGraphs = () => {
   const tokenList = getFilteredInRows();
   const tokenAddresses = Array.from(tokenList)
     .map((list) => {
-      const link = list.querySelector("a.css-1ahnstt");
+      const link = list.querySelector("td:nth-child(1)>a");
       if (link) {
         // Parse the URL to get the token address
         const url = new URL(link.href);
@@ -2045,37 +2026,6 @@ const addOpenButton = () => {
   }
 };
 
-const getGroupWallets = async () => {
-  return new Promise((resolve) => {
-    chrome.runtime.sendMessage(
-      {
-        action: "getGroupWallets",
-      },
-      (response) => {
-        if (response && response.success) {
-          resolve(response[CHAIN]?.data ?? null);
-        } else {
-          console.error("Error fetching group wallets:", response?.error);
-          resolve(null);
-        }
-      },
-    );
-  });
-};
-
-const getMyWallet = async () => {
-  const groupWallets = await getGroupWallets();
-  console.log("groupWallets", groupWallets);
-  if (groupWallets) {
-    const myWalletObject = groupWallets.find(
-      (wallet) => wallet.name.toLowerCase() === USERNAME.toLowerCase(),
-    );
-    if (myWalletObject) {
-      myWallet = myWalletObject.address;
-    }
-  }
-};
-
 // ---------------------------------------------------------
 const main = async () => {
   if (window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)) {
@@ -2085,7 +2035,6 @@ const main = async () => {
     // Get necessary data
     devTokens = await getDevTokens(makerAddress);
 
-    await getMyWallet();
     await getBlacklistTokens();
     if (CHAIN === "bsc") {
       try {
@@ -2308,36 +2257,4 @@ const getTargetDescription = async () => {
       }
     },
   );
-};
-
-const getTargetInfoForOneTrade = (tokenAddress) => {
-  return new Promise((resolve) => {
-    chrome.runtime.sendMessage(
-      {
-        action: "fetchTargetInfo",
-        user: USERNAME,
-        token: tokenAddress,
-        chain: CHAIN,
-      },
-      (response) => {
-        if (chrome.runtime.lastError) {
-          console.error(
-            "Error communicating with background script:",
-            chrome.runtime.lastError,
-          );
-          resolve(undefined);
-          return;
-        }
-        if (response && response.success) {
-          resolve(response.data);
-        } else {
-          console.error(
-            "Failed to fetch target info for one trade:",
-            response?.error || "Unknown error",
-          );
-          resolve(undefined);
-        }
-      },
-    );
-  });
 };
