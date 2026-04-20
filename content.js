@@ -1501,24 +1501,6 @@ const filterTrades = () => {
       const firstBuyPoint = buyPoints.sort(
         (a, b) => a.timestamp - b.timestamp,
       )[0];
-      const lastSellPoint = sellPoints.sort(
-        (a, b) => b.timestamp - a.timestamp,
-      )[0];
-
-      const getTxQuoteToken = (tx) =>
-        CHAIN === "sol" ? tx?.quote_token?.token_address : tx?.token_address;
-      const totalBuyAmount = parseFloat(
-        buyPoints.reduce((sum, transaction) => {
-          if (!excludeTokens.includes(getTxQuoteToken(transaction)))
-            return parseFloat(sum) + parseFloat(transaction.quote_amount);
-        }, 0),
-      );
-      const totalSellAmount = parseFloat(
-        sellPoints.reduce((sum, transaction) => {
-          if (!excludeTokens.includes(getTxQuoteToken(transaction)))
-            return parseFloat(sum) + parseFloat(transaction.quote_amount);
-        }, 0),
-      );
 
       const firstBuyAmountFilter =
         CHAIN === "sol"

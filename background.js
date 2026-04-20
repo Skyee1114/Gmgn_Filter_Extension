@@ -1,12 +1,19 @@
 const SECURITY_KEY = "KLSDJFGOSDI4258";
 const SERVER_IP = "88.198.1.9";
 
+const API_URLS = {
+  getBlacklistTokens: `http://${SERVER_IP}:4000/getBlacklistTokens`,
+  getTargetDescription: `http://${SERVER_IP}:4000/targetDescription`,
+  openTarget: `http://${SERVER_IP}:4000/openTarget`,
+  deleteTarget: `http://${SERVER_IP}:4000/deleteTarget`,
+};
+
 // Background script to handle API calls
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "getBlacklistTokens") {
     console.log("Fetching blacklist tokens");
 
-    const apiUrl = `http://${SERVER_IP}:4000/getBlacklistTokens?securityKey=${SECURITY_KEY}`;
+    const apiUrl = `${API_URLS.getBlacklistTokens}?securityKey=${SECURITY_KEY}`;
 
     fetch(apiUrl, {
       method: "GET",
@@ -36,7 +43,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
   if (request.action === "getTargetDescription") {
     const chain = request.chain || "sol";
-    const apiUrl = `http://${SERVER_IP}:4000/targetDescription?target=${request.target}&chain=${chain}&securityKey=${SECURITY_KEY}`;
+    const apiUrl = `${API_URLS.getTargetDescription}?target=${request.target}&chain=${chain}&securityKey=${SECURITY_KEY}`;
     fetch(apiUrl, {
       method: "GET",
       headers: {
@@ -66,7 +73,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "openConfig") {
     console.log("Opening config");
 
-    const apiUrl = `http://${SERVER_IP}:4000/openTarget`;
+    const apiUrl = `${API_URLS.openTarget}`;
 
     fetch(apiUrl, {
       method: "POST",
@@ -103,7 +110,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "deleteTarget") {
     console.log("Deleting target");
 
-    const apiUrl = `http://${SERVER_IP}:4000/deleteTarget`;
+    const apiUrl = `${API_URLS.deleteTarget}`;
 
     fetch(apiUrl, {
       method: "POST",
