@@ -1754,7 +1754,6 @@ const copyFilteredTokensWithHATH = async () => {
       }),
   );
 
-  console.log("filteredTokens", filteredTokens);
   // Format output
   if (filteredTokens.length > 0) {
     let output = "ATH:\n";
@@ -1767,7 +1766,6 @@ const copyFilteredTokensWithHATH = async () => {
     navigator.clipboard
       .writeText(output)
       .then(() => {
-        console.log(`Copied ${filteredTokens.length} tokens to clipboard`);
         // Show check icon
         const btn = document.getElementById("copy-ath-btn");
         const originalHTML = btn.innerHTML;
@@ -1839,7 +1837,6 @@ const copySettings = () => {
   navigator.clipboard
     .writeText(output)
     .then(() => {
-      console.log("Settings copied to clipboard");
       // Show check icon
       const btn = document.getElementById("copy-setting-btn");
       const originalHTML = btn.innerHTML;
@@ -2083,7 +2080,6 @@ const saveFilterValues = () => {
 };
 
 const loadFilterValues = () => {
-  console.log("Parsed settings JSON:", settingJson);
   // Show setting values
   if (settingJson?.min_mc)
     document.getElementById("min-price").value = parseFloat(
@@ -2227,7 +2223,6 @@ const getTargetDescription = async () => {
         // Capitalize first letter of USERNAME (e.g., "naji" or "NAJI" -> "Naji")
         const capitalizedUsername =
           USERNAME.charAt(0).toUpperCase() + USERNAME.slice(1).toLowerCase();
-        console.log("capitalizedUsername", capitalizedUsername);
         const setting = response.data?.[capitalizedUsername + "Description"];
 
         settingJson = parseSettingString(setting);
