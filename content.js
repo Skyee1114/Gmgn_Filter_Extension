@@ -1975,20 +1975,39 @@ const loadFilterValues = () => {
       JSON.parse(localStorage.getItem("gmgnFilterValues")) || {};
     console.log("loadFilterValues", savedValues, settingJson);
     // Show setting values
-    document.getElementById("min-price").value = parseFloat(
-      settingJson?.min_mc || savedValues.minPrice,
-    );
-    document.getElementById("max-price").value = parseFloat(
-      settingJson?.max_mc || savedValues.maxPrice,
-    );
-    document.getElementById("min-trigger-buy").value =
-      settingJson?.min_trigger || savedValues.minTriggerBuy;
-    document.getElementById("max-trigger-buy").value =
-      settingJson?.max_trigger || savedValues.maxTriggerBuy;
-    document.getElementById("min-token-age").value =
-      settingJson?.min_age || savedValues.minTokenAge;
-    document.getElementById("max-token-age").value =
-      settingJson?.max_age || savedValues.maxTokenAge;
+    if (settingJson) {
+      if (settingJson?.min_mc)
+        document.getElementById("min-price").value = parseFloat(
+          settingJson?.min_mc,
+        );
+      if (settingJson?.max_mc)
+        document.getElementById("max-price").value = parseFloat(
+          settingJson?.max_mc,
+        );
+      if (settingJson?.min_trigger)
+        document.getElementById("min-trigger-buy").value =
+          settingJson?.min_trigger;
+      if (settingJson?.max_trigger)
+        document.getElementById("max-trigger-buy").value =
+          settingJson?.max_trigger;
+      if (settingJson?.min_age)
+        document.getElementById("min-token-age").value = settingJson?.min_age;
+      if (settingJson?.max_age)
+        document.getElementById("max-token-age").value = settingJson?.max_age;
+    } else if (savedValues) {
+      document.getElementById("min-price").value = parseFloat(
+        savedValues.minPrice,
+      );
+      document.getElementById("max-price").value = parseFloat(
+        savedValues.maxPrice,
+      );
+      document.getElementById("min-trigger-buy").value =
+        savedValues?.minTriggerBuy;
+      document.getElementById("max-trigger-buy").value =
+        savedValues?.maxTriggerBuy;
+      document.getElementById("min-token-age").value = savedValues?.minTokenAge;
+      document.getElementById("max-token-age").value = savedValues?.maxTokenAge;
+    }
 
     if (savedValues.showDevToken)
       document.getElementById("show-dev-tokens").checked =
