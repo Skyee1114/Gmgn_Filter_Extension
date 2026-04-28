@@ -2106,7 +2106,15 @@ const getTargetDescription = async () => {
         targetDescription = response.target;
         const capitalizedUsername =
           USERNAME.charAt(0).toUpperCase() + USERNAME.slice(1).toLowerCase();
-        const setting = targetDescription.settings[capitalizedUsername];
+        let setting = targetDescription.settings[capitalizedUsername];
+
+        if (!setting) {
+          // Get first item of settings
+          setting =
+            targetDescription.settings[
+              Object.keys(targetDescription.settings)[0]
+            ];
+        }
 
         settingJson = parseSettingString(setting);
       } else {
