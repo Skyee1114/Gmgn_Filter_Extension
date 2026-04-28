@@ -2014,7 +2014,6 @@ const main = async () => {
     // Get necessary data
     devTokens = await getDevTokens(makerAddress);
 
-    await getBlacklistTokens();
     if (CHAIN === "bsc") {
       try {
         BNB_PRICE = parseFloat(await getBNBPrice()) || BNB_PRICE;
@@ -2218,12 +2217,10 @@ const getTargetDescription = async () => {
       }
 
       if (response && response.success) {
-        targetDescription = response.data;
-
-        // Capitalize first letter of USERNAME (e.g., "naji" or "NAJI" -> "Naji")
+        targetDescription = response.target;
         const capitalizedUsername =
           USERNAME.charAt(0).toUpperCase() + USERNAME.slice(1).toLowerCase();
-        const setting = response.data?.[capitalizedUsername + "Description"];
+        const setting = targetDescription.settings[capitalizedUsername];
 
         settingJson = parseSettingString(setting);
       } else {

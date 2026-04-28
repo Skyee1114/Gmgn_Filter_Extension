@@ -3,7 +3,7 @@ const SERVER_IP = "88.198.1.9";
 
 const API_URLS = {
   getBlacklistTokens: `http://${SERVER_IP}:4000/getBlacklistTokens`,
-  getTargetDescription: `http://${SERVER_IP}:4000/targetDescription`,
+  getTargetDescription: `http://${SERVER_IP}:4000/target`,
   openTarget: `http://${SERVER_IP}:4000/openTarget`,
   deleteTarget: `http://${SERVER_IP}:4000/deleteTarget`,
 };
@@ -43,7 +43,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
   if (request.action === "getTargetDescription") {
     const chain = request.chain || "sol";
-    const apiUrl = `${API_URLS.getTargetDescription}?target=${request.target}&chain=${chain}&securityKey=${SECURITY_KEY}`;
+    const apiUrl = `${API_URLS.getTargetDescription}?address=${request.target}&chain=${chain}&securityKey=${SECURITY_KEY}`;
     fetch(apiUrl, {
       method: "GET",
       headers: {
