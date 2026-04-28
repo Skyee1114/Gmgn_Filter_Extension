@@ -28,6 +28,7 @@ let filterModal = null;
 
 const bagsImg = "https://bags.fm/assets/images/bags-icon.png";
 const pumpfunImg = "https://mevx.io/images/exchanges/pumpfun.png";
+const mayhemImg = "https://mevx.io/images/exchanges/mayhem.svg";
 const pumpswapImg = "https://mevx.io/images/exchanges/pumpswap.webp";
 const boopImg = `data: image / png; base64, iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAADAFBMVEUAAAABj8cBkMgAj8cBkMgCj8cAj88BkMkCkMkCj8cBkMgBkMgAj8cAj8cBkMkHlcwBkckEk8sCkckOmc4BkMgDj8kAj8kIj8ctMTcoLDIkKS4mKzAsv + 8CkcpESk8uwfIiJisjJywww / M6P0Ult + pDSE0twPEzxvU0OT9GTFEis + Y3PEEGlc0ElMssMDUDk8tARUsxxPQrve42O0AxNjsqLzQwNDoer + JBR0w9QkgzOD0vMzkhJSonuusKmdAHl847QUYpLjQImM8Ml84FlcwBkMhHTVM2yPcqu + 0ou + 0XqNwNntQVpdqa5 + QereA5PkNP0PmbpvQgseQaqt4lqdkRodY / REk4O0RHw + 2ayewys + IarN8PoNUMm9JVSmhb0vmbm / c9yPaal / MvuuoltuhJRFhCSE0zMz83xvVOyvQSo9kbo9c3X29JzPdWz / ZLxvA + wu49vusjtecsr + AsrdoXn9IPnNIKmtFiVH9fVHsuRE9V0fmbkPlDyvZDyPOasfGax + w4ves1u + mWkemZ3OcqtOQ2tuMkseMmrt6TwdoTnNCLedCJs8QRkMB + h7QviqpvYphrdpJpWI9lVoddVXhXSm4uT102TVcxRlFFRVFAOk48N0o8PkhTy / Q6xvQzwvI / xfE4we + avO8vve1CwOya0emVnOc9uuYutuWXyeQuseAYodUpptESms4Hl80KkcUrnMSBebuBnbcPhbNzcqFvXqAgfJ4xfZcYc5dsbJIhbIkeaIU0ZncpXHEpV2pQSWVJSVdISFVDO1I + PEo0QEg3NUSZjfSXn + 2VpOWRiN6Uytsdp9qQx86NvsyFfsSIjsKFsLwjkrl7e655fqp4kakif6EWeaFxd6Fzfp8adZowd5Fpa41laYgrbYY0boMsZntaS3U0XGtMSFs4Rk6au++Sgt + QmNiMfdWNkdGLrsmJmMeKescXlsWEo74ckr6ChLp / b7qEr7mCqLkvlbiAbrQSf6kmgqRzZqIsf50bbo8bbo4lb4wkb4whY31ORWBHPVfetDdIAAAAGHRSTlMAQN8gv2AQ75CAn3CAMM / fX + 9 / 789QUCBHUwG3AAAFqElEQVRIx + 2Wd1xSURTHE1Axsz1wYIMsCwQSBZQgCypUwlAEEhVJzFFuLbW9yz3SHO29995777333nuv83ivQE2sP / t8 + nLn755zz + W9d999df6D0aKqYPHHrtaWQlxjY8GGQKPVxf + Rb93FUzVT5QRDsIZNVBrNOJzNH / gS5XHaKG10MuGn0EwYPywqaqiqQe2xrTOjpzs4tGs3TE5EBXwD1UwHUGaMw9X2z / HCxNlisdjbe / YcoZlewQWNRASxawJMZ5r6i8LbooSPw5lbWVkT + ye2xRgJ05nCvP + ojii68Pj5QUCyamQ4Jo0NIph0xo0bz + FwxiZEazSDe2MM1mimJoRzgAVLzU0FTp2gliZGD + 49VNvTgFY7NHZwXPz4AGkKzlTglIDEuFhtVPtq9NTGxqmkE0yENs8Mio6d1r4T8qtE + /aQo4bGzZcTarxNuPnR09qYICo2PrNhDb4N5gyb3tIk04fFCxv+Pq5qRst27RzQhFZQYAJWtZym+u3Nxi2a4fCLBUvy1l/bMgBhy6W8FSmGkZmqRtWf8cbyBAdXlJT1A257KLhOjo6OHSBzuQqvyddeu2LMTCZUf6bnuIq9AfGKmxSFk2OHHsZ0cOR6TF6fAqNib9eEVOuqm3jRbL43n8 + X36QwHTtUB5agmJzH54ORONHSokrgkfy2bfn8vNuKfo41wfXaIueD0aj + VpUDJ + s30yU / ppOTU79 + SKFPaONnBWtfgpgFNa3kbDlKp0vSffAr28nl7gxNL77lxORymUwoIDO5O0LTQ3c4cXfs9CiZkKTTjco0vl1mqci2W7KH + T6rsChr35Ahd9PKFAoFEyP9PkhZRWlZL8ooV5OSknRy43UTJ3T09 + 94nVJ2MCysb1jf0aPD + hYyPTAU6dA9CHLfsNERHtSTyM42vluEZH9//xUsL4/tb/bLjt24FbpSNi/UCyNinuxYaARIssehHl6UbWC6wMXC6C+Pha1+3Y9CoaQNP/DNi0KJeDB8DVR6ioYfiKCAdG94PtJlHeZwxgttDOeBcLyUIy2lUv2oG2cdn+JH9fNbMyt3CtKnUilr7jxHmlNOzTpFQZR3Uo5/qrnhegk4UmmqM5XFYm0c8Wg31JTTI3KVUFNZVOX5Ecd3s0DKHXFayQLtqlotXWxtcB4oVatPejoD2xcunKR0Zm2fOPcKyxmleC4iKYsnzp2k729Vq9X9rYycAwICzrp5AsozYw5dSL88cczDcmdPmA6K3atAmrRx4pin5Z4IpWBc2dnH56ybnl2reiEcTVtbqFQWrt3lXLS2GJMiUIsMHx8fY2cB9Ne58XhsSOWXXx7JLtj1fb8sP18mW5k/T3ajouDEkRNXytkwDgYlYLzY4Iyn+Ugkz9xIKOzIvXvZpMjzfTByK0i8yL2RPGyYt1UikQw0eos2OgzCHhIdG4cGnV5RkJ1dkPYq+0wFCXowhGY6b50kRmL8LiIExsTEfCa5d3XvCgmyOzRJkZHIMkjQRXV3JNE9n8TESCyNz1VhYGDg0j3utrXD+wKmA+saf3JYBgYHB69j29rXgq17KRgG0iq9Qa26Bfv6+m5i29qZxJ5emuMb7CuofGRZ4EJ8Me/WNWNPL8kBqxBylZevGXlQSMigQTkZJPvWrTp37twKLSChLcDOlr0pJATMRPXqVKEeWSAQDBIILmaQIDp4IA4GV1gxe2uOAEEEV6u6dzdBN4SL29xI7vZ2MANKazs7WxI7Y/Pybnpc6v7+203UBWX5ua8lbmweiQ6QeGy3jG0fV3dZho6R69V0xDJEtF+sfrthw+bNnzacW72cRhPRlsFPRGPgzGo+3XFkhotI5MJwQWGIoBCJ9CXStaxnYfJzqD6ZTGaQGZAQkA4DE8ioq0nwxPrdu5Or0h1HxBZcq39zIgFm+AmOQDTH1/k78DZmgA2+zn/+fX4ALL8nVSLtBloAAAAASUVORK5CYII=`;
 const launchlabImg = "https://img-v1.raydium.io/share/launch_icon.png";
@@ -70,6 +71,12 @@ const gmgnCrendentials = {
 const platformsSOL = [
   // Launchpads (match launchpad_platform)
   { label: "Pump.fun", value: "Pump.fun", kind: "launchpad", icon: pumpfunImg },
+  {
+    label: "Mayhem",
+    value: "pump_mayhem",
+    kind: "launchpad",
+    icon: mayhemImg,
+  },
   {
     label: "letsbonk",
     value: "letsbonk",
@@ -411,8 +418,6 @@ const getWalletActivitiesByToken = async (walletAddress, tokenAddress) => {
     result = [...result, ...data.data.activities];
     cursor = data.data.next;
   } while (cursor);
-
-  console.log("result", walletAddress, tokenAddress, result);
   return result;
 };
 
@@ -846,9 +851,9 @@ function observeTable(table) {
 
 const showFilterModal = () => {
   if (window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)) {
+    loadFilterValues();
     filterModal.style.display = "block";
     // Load saved filter values when modal is opened
-    loadFilterValues();
   }
 };
 
@@ -1277,21 +1282,6 @@ function drawFilterModal() {
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                   </svg>
                 </button>
-                <button class="action-btn" id="open-config-btn" title="Open Config">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </button>
-                <button class="action-btn" id="delete-target-btn" title="Delete Target" style="color: #dc3545;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6"></polyline>
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                    <line x1="10" y1="11" x2="10" y2="17"></line>
-                    <line x1="14" y1="11" x2="14" y2="17"></line>
-                  </svg>
-                </button>
               </div>
               <div style="display: flex; gap: 10px;">
                 <button class="action-btn" id="clear-btn" title="Clear Setting">
@@ -1357,22 +1347,6 @@ function drawFilterModal() {
   if (copySettingBtn) {
     copySettingBtn.addEventListener("click", () => {
       copySettings();
-    });
-  }
-
-  // Add event listener to the open-config-btn button
-  const openConfigBtn = filterModal.querySelector("#open-config-btn");
-  if (openConfigBtn) {
-    openConfigBtn.addEventListener("click", () => {
-      openConfig();
-    });
-  }
-
-  // Add event listener to the delete-target-btn button
-  const deleteTargetBtn = filterModal.querySelector("#delete-target-btn");
-  if (deleteTargetBtn) {
-    deleteTargetBtn.addEventListener("click", () => {
-      deleteTarget();
     });
   }
 
@@ -1824,7 +1798,7 @@ const copySettings = () => {
   if (maxTokenAge) output += `Max Age: ${maxTokenAge}\n`;
 
   // Add default limit
-  output += "\nDefault Limit\n";
+  output += "\n2x 20%\n3x 30%\n5x 50%\n10x 50%\n";
   output += "****************\n";
 
   // Add current date (M/D format)
@@ -1848,90 +1822,6 @@ const copySettings = () => {
     .catch((err) => {
       console.error("Failed to copy settings to clipboard:", err);
     });
-};
-
-const openConfig = () => {
-  // Send message to background script to open config
-  chrome.runtime.sendMessage(
-    {
-      action: "openConfig",
-      target: makerAddress,
-      user: USERNAME,
-      chain: CHAIN,
-    },
-    (response) => {
-      if (chrome.runtime.lastError) {
-        console.error(
-          "Error communicating with background script:",
-          chrome.runtime.lastError,
-        );
-        return;
-      }
-
-      if (response && response.success) {
-        console.log("Config opened successfully:", response);
-        // Show check icon
-        const btn = document.getElementById("open-config-btn");
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = `<img src="${chrome.runtime.getURL("images/check.png")}" style="width: 16px; height: 16px;">`;
-        setTimeout(() => {
-          btn.innerHTML = originalHTML;
-        }, 2000);
-      } else {
-        console.error(
-          "Failed to open config:",
-          response?.error || "Unknown error",
-        );
-        alert("Failed to open config: " + (response?.error || "Unknown error"));
-      }
-    },
-  );
-};
-
-const deleteTarget = () => {
-  // Confirm before deleting
-  if (!confirm(`Are you sure you want to delete target: ${makerAddress}?`)) {
-    return;
-  }
-
-  // Send message to background script to delete target
-  chrome.runtime.sendMessage(
-    {
-      action: "deleteTarget",
-      target: makerAddress,
-      user: USERNAME,
-      chain: CHAIN,
-    },
-    (response) => {
-      if (chrome.runtime.lastError) {
-        console.error(
-          "Error communicating with background script:",
-          chrome.runtime.lastError,
-        );
-        return;
-      }
-
-      if (response && response.success) {
-        console.log("Target deleted successfully:", response);
-        // Show check icon
-        const btn = document.getElementById("delete-target-btn");
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = `<img src="${chrome.runtime.getURL("images/check.png")}" style="width: 16px; height: 16px;">`;
-        setTimeout(() => {
-          btn.innerHTML = originalHTML;
-        }, 2000);
-        alert("Target deleted successfully!");
-      } else {
-        console.error(
-          "Failed to delete target:",
-          response?.error || "Unknown error",
-        );
-        alert(
-          "Failed to delete target: " + (response?.error || "Unknown error"),
-        );
-      }
-    },
-  );
 };
 
 const openGraphs = () => {
@@ -2079,57 +1969,53 @@ const saveFilterValues = () => {
 };
 
 const loadFilterValues = () => {
-  // Show setting values
-  if (settingJson?.min_mc)
-    document.getElementById("min-price").value = parseFloat(
-      settingJson?.min_mc,
-    );
-  if (settingJson?.max_mc)
-    document.getElementById("max-price").value = parseFloat(
-      settingJson?.max_mc,
-    );
-  if (settingJson?.min_trigger)
-    document.getElementById("min-trigger-buy").value = settingJson?.min_trigger;
-  if (settingJson?.max_trigger)
-    document.getElementById("max-trigger-buy").value = settingJson?.max_trigger;
-  if (settingJson?.min_age)
-    document.getElementById("min-token-age").value = settingJson?.min_age;
-  if (settingJson?.max_age)
-    document.getElementById("max-token-age").value = settingJson?.max_age;
-
-  const savedValues = localStorage.getItem("gmgnFilterValues");
-  if (!savedValues) return;
-
   try {
-    const filterValues = JSON.parse(savedValues);
-
     // Load input values
-    if (filterValues.showDevToken)
-      document.getElementById("show-dev-tokens").checked =
-        filterValues.showDevToken;
+    const savedValues =
+      JSON.parse(localStorage.getItem("gmgnFilterValues")) || {};
+    console.log("loadFilterValues", savedValues, settingJson);
+    // Show setting values
+    document.getElementById("min-price").value = parseFloat(
+      settingJson?.min_mc || savedValues.minPrice,
+    );
+    document.getElementById("max-price").value = parseFloat(
+      settingJson?.max_mc || savedValues.maxPrice,
+    );
+    document.getElementById("min-trigger-buy").value =
+      settingJson?.min_trigger || savedValues.minTriggerBuy;
+    document.getElementById("max-trigger-buy").value =
+      settingJson?.max_trigger || savedValues.maxTriggerBuy;
+    document.getElementById("min-token-age").value =
+      settingJson?.min_age || savedValues.minTokenAge;
+    document.getElementById("max-token-age").value =
+      settingJson?.max_age || savedValues.maxTokenAge;
 
-    if (filterValues.showOnlyFilteredTrade !== undefined) {
+    if (savedValues.showDevToken)
+      document.getElementById("show-dev-tokens").checked =
+        savedValues.showDevToken;
+
+    if (savedValues.showOnlyFilteredTrade !== undefined) {
       const showOnlyCb = document.getElementById("show-only-filtered-trade");
-      if (showOnlyCb) showOnlyCb.checked = filterValues.showOnlyFilteredTrade;
+      if (showOnlyCb) showOnlyCb.checked = savedValues.showOnlyFilteredTrade;
     }
 
     // Load "All" checkbox states
-    if (filterValues.platformAllLaunchpads !== undefined) {
+    if (savedValues.platformAllLaunchpads !== undefined) {
       const allLaunchpadsCheckbox = document.getElementById(
         "platform-all-launchpads",
       );
       if (allLaunchpadsCheckbox)
-        allLaunchpadsCheckbox.checked = filterValues.platformAllLaunchpads;
+        allLaunchpadsCheckbox.checked = savedValues.platformAllLaunchpads;
     }
 
-    if (filterValues.platformAllDex !== undefined) {
+    if (savedValues.platformAllDex !== undefined) {
       const allDexCheckbox = document.getElementById("platform-all-dex");
-      if (allDexCheckbox) allDexCheckbox.checked = filterValues.platformAllDex;
+      if (allDexCheckbox) allDexCheckbox.checked = savedValues.platformAllDex;
     }
 
     // Load individual platform image selections
-    if (filterValues.selectedLaunchpads) {
-      filterValues.selectedLaunchpads.forEach((platform) => {
+    if (savedValues.selectedLaunchpads) {
+      savedValues.selectedLaunchpads.forEach((platform) => {
         const wrapper = document.querySelector(
           `.platform-image-wrapper[data-platform-id="platform-launchpad-${platform}"]`,
         );
@@ -2147,8 +2033,8 @@ const loadFilterValues = () => {
       });
     }
 
-    if (filterValues.selectedDexs) {
-      filterValues.selectedDexs.forEach((platform) => {
+    if (savedValues.selectedDexs) {
+      savedValues.selectedDexs.forEach((platform) => {
         const wrapper = document.querySelector(
           `.platform-image-wrapper[data-platform-id="platform-dex-${platform}"]`,
         );
