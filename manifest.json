@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Gmgn Helper (SOL + BSC)",
-  "version": "1.0.1",
-  "description": "Enhanced GMGN platform helper for Solana and BSC with optimized performance",
+  "name": "Gmgn Helper (SOL + BSC + Robinhood)",
+  "version": "1.0.2",
+  "description": "Enhanced GMGN platform helper for Solana, BSC, and Robinhood with optimized performance",
   "permissions": [
     "scripting",
     "notifications",
@@ -12,7 +12,8 @@
   ],
   "host_permissions": [
     "https://gmgn.ai/sol/*",
-    "https://gmgn.ai/bsc/*"
+    "https://gmgn.ai/bsc/*",
+    "https://gmgn.ai/robinhood/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -20,7 +21,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "GMGN Helper (SOL + BSC)"
+    "default_title": "GMGN Helper (SOL + BSC + Robinhood)"
   },
   "icons": {
     "16": "images/icon.png",
@@ -31,7 +32,8 @@
     {
       "matches": [
         "https://gmgn.ai/sol/*",
-        "https://gmgn.ai/bsc/*"
+        "https://gmgn.ai/bsc/*",
+        "https://gmgn.ai/robinhood/*"
       ],
       "js": [
         "utils.js",

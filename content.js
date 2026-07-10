@@ -4,7 +4,37 @@ const makerAddress = window.location.href
   .split("_")
   .pop()
   .split("?")[0];
-const CHAIN = window.location.href.includes("/bsc/") ? "bsc" : "sol";
+const getChainFromUrl = () => {
+  const match = window.location.pathname.match(/^\/(sol|bsc|robinhood)(\/|$)/);
+  return match ? match[1] : "sol";
+};
+const CHAIN = getChainFromUrl();
+
+const CHAIN_CONFIG = {
+  sol: {
+    isEvm: false,
+    nativeLabel: "SOL",
+    buyThresholds: [0.5, 5],
+    priceSymbol: null,
+    defaultNativePrice: 0,
+  },
+  bsc: {
+    isEvm: true,
+    nativeLabel: "BNB",
+    buyThresholds: [0.05, 0.5],
+    priceSymbol: "BNBUSDT",
+    defaultNativePrice: 1100,
+  },
+  robinhood: {
+    isEvm: true,
+    nativeLabel: "ETH",
+    buyThresholds: [0.01, 0.1],
+    priceSymbol: "ETHUSDT",
+    defaultNativePrice: 3500,
+  },
+};
+const chainConfig = CHAIN_CONFIG[CHAIN] || CHAIN_CONFIG.sol;
+const IS_EVM = chainConfig.isEvm;
 let USERNAME =
   localStorage.getItem("copyTargetInfoMyName") ||
   (localStorage.getItem("copyTargetInfoUsername") || "").toLowerCase() ||
@@ -21,7 +51,7 @@ let devTokens = null;
 let checkedCount = 0;
 let lastClipboardContent = "";
 let blacklistTokens = [];
-let BNB_PRICE = 1100;
+let NATIVE_PRICE = chainConfig.defaultNativePrice;
 let targetDescription = "";
 let settingJson = {};
 let filterModal = null;
@@ -47,10 +77,15 @@ const BNB_IMG = "https://gmgn.ai/static/img/bsc.svg";
 const FLAP_IMG = "https://cdn.mevx.io/assets/icon/flap.svg";
 const BINANCE_EXECLUSIVE_IMG =
   "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Fbinance_16px_dark_s.png&w=64&q=75";
+const NOXA_IMG =
+  "https://gmgn.ai/static/icons/icon_noxafun_16px_s.4ce1eb6e.webp";
+const UNISWAP_IMG =
+  "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Fexchange%2Funiswap.png&w=16&q=75";
 
-const getBNBPrice = async () => {
+const getNativeTokenPrice = async () => {
+  if (!chainConfig.priceSymbol) return null;
   const response = await fetch(
-    `https://api.binance.com/api/v3/ticker/price?symbol=BNBUSDT`,
+    `https://api.binance.com/api/v3/ticker/price?symbol=${chainConfig.priceSymbol}`,
   );
   const data = await response.json();
   return data.price;
@@ -139,7 +174,23 @@ const platformsBSC = [
   { label: "Other", value: "other", kind: "dex", icon: null },
 ];
 
-const platforms = CHAIN === "bsc" ? platformsBSC : platformsSOL;
+const platformsRobinhood = [
+  {
+    label: "Noxa.fun",
+    value: "noxa",
+    kind: "launchpad",
+    icon: NOXA_IMG,
+  },
+  { label: "Uniswap", value: "uniswap", kind: "dex", icon: UNISWAP_IMG },
+  { label: "Other", value: "other", kind: "dex", icon: null },
+];
+
+const platformsByChain = {
+  sol: platformsSOL,
+  bsc: platformsBSC,
+  robinhood: platformsRobinhood,
+};
+const platforms = platformsByChain[CHAIN] || platformsSOL;
 
 const excludeTokens = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"];
 
@@ -402,7 +453,7 @@ const getWalletActivitiesByToken = async (walletAddress, tokenAddress) => {
   let cursor = null,
     result = [];
 
-  walletAddress = CHAIN === "bsc" ? walletAddress.toLowerCase() : walletAddress;
+  walletAddress = IS_EVM ? walletAddress.toLowerCase() : walletAddress;
 
   do {
     const apiUrl = `https://gmgn.ai/vas/api/v1/wallet_activity/${CHAIN}?type=buy&type=sell&device_id=${gmgnCrendentials.deviceId}&client_id=${gmgnCrendentials.clientId}&from_app=gmgn&app_ver=${gmgnCrendentials.appVer}&tz_name=${gmgnCrendentials.tzName}&tz_offset=${gmgnCrendentials.tzOffset}&app_Lang=${gmgnCrendentials.appLang}&fp_did=${gmgnCrendentials.fpDid}&os=web&wallet=${walletAddress}&token=${tokenAddress}&limit=100&cursor=${cursor || ""}`;
@@ -459,25 +510,23 @@ const updateUIForTokens = async (
   const launchpadPlatform = launchpadInfo?.launchpad?.launchpad_platform;
   const migratedPlatform = isMigrated ? token.pool.exchange : null; // pump, ray_v4, meteora_amm, meteora_damm_v2
 
-  const firstBuyMC =
-    CHAIN === "sol"
-      ? firstBuyPoint
-        ? (firstBuyPoint?.token?.total_supply * firstBuyPoint?.price_usd) / 1000
-        : null
-      : firstBuyPoint
-        ? (firstBuyPoint?.price_usd * token?.circulating_supply) / 1000
-        : null;
-  const firstBuyAmount =
-    CHAIN === "sol"
-      ? firstBuyPoint
-        ? firstBuyPoint?.cost_usd /
-          (firstBuyPoint?.gas_usd / firstBuyPoint?.gas_native)
-        : 0
-      : firstBuyPoint
-        ? token?.pool?.quote_symbol === "USD1"
-          ? firstBuyPoint?.quote_amount / BNB_PRICE
-          : firstBuyPoint?.quote_amount
-        : 0;
+  const firstBuyMC = !IS_EVM
+    ? firstBuyPoint
+      ? (firstBuyPoint?.token?.total_supply * firstBuyPoint?.price_usd) / 1000
+      : null
+    : firstBuyPoint
+      ? (firstBuyPoint?.price_usd * token?.circulating_supply) / 1000
+      : null;
+  const firstBuyAmount = !IS_EVM
+    ? firstBuyPoint
+      ? firstBuyPoint?.cost_usd /
+        (firstBuyPoint?.gas_usd / firstBuyPoint?.gas_native)
+      : 0
+    : firstBuyPoint
+      ? token?.pool?.quote_symbol === "USD1"
+        ? firstBuyPoint?.quote_amount / NATIVE_PRICE
+        : firstBuyPoint?.quote_amount
+      : 0;
 
   const boughtTd = targetTr.querySelector("td:nth-child(8)");
   if (boughtTd) {
@@ -492,8 +541,7 @@ const updateUIForTokens = async (
 
     // Change color of buy amount based on first buy amount
     const buyAmountP = boughtTd.querySelector("div > p:nth-child(1)");
-    const [lowThreshold, highThreshold] =
-      CHAIN === "bsc" ? [0.05, 0.5] : [0.5, 5];
+    const [lowThreshold, highThreshold] = chainConfig.buyThresholds;
 
     if (buyAmountP) {
       if (firstBuyAmount < lowThreshold) {
@@ -544,7 +592,7 @@ const updateUIForTokens = async (
         newCustomDiv.appendChild(newP);
 
         // Show First Buy MC
-        const nativeLabel = CHAIN === "bsc" ? "BNB" : "SOL";
+        const nativeLabel = chainConfig.nativeLabel;
         const newMCP = createNewPElement(
           `${convertMCtoString(firstBuyMC)} - ${parseFloat(firstBuyAmount).toFixed(2)} ${nativeLabel}`,
           "13px",
@@ -1282,6 +1330,12 @@ function drawFilterModal() {
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                   </svg>
                 </button>
+                <button class="action-btn" id="export-token-addresses-btn" title="Export Token Addresses (PNL > 100%)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
               </div>
               <div style="display: flex; gap: 10px;">
                 <button class="action-btn" id="clear-btn" title="Clear Setting">
@@ -1347,6 +1401,15 @@ function drawFilterModal() {
   if (copySettingBtn) {
     copySettingBtn.addEventListener("click", () => {
       copySettings();
+    });
+  }
+
+  const exportTokenAddressesBtn = filterModal.querySelector(
+    "#export-token-addresses-btn",
+  );
+  if (exportTokenAddressesBtn) {
+    exportTokenAddressesBtn.addEventListener("click", () => {
+      exportHighPnlTokenAddresses();
     });
   }
 
@@ -1476,17 +1539,16 @@ const filterTrades = () => {
         (a, b) => a.timestamp - b.timestamp,
       )[0];
 
-      const firstBuyAmountFilter =
-        CHAIN === "sol"
-          ? firstBuyPoint
-            ? firstBuyPoint?.cost_usd /
-              (firstBuyPoint?.gas_usd / firstBuyPoint?.gas_native)
-            : 0
-          : firstBuyPoint
-            ? token?.pool?.quote_symbol === "USD1"
-              ? firstBuyPoint?.quote_amount / BNB_PRICE
-              : firstBuyPoint?.quote_amount
-            : 0;
+      const firstBuyAmountFilter = !IS_EVM
+        ? firstBuyPoint
+          ? firstBuyPoint?.cost_usd /
+            (firstBuyPoint?.gas_usd / firstBuyPoint?.gas_native)
+          : 0
+        : firstBuyPoint
+          ? token?.pool?.quote_symbol === "USD1"
+            ? firstBuyPoint?.quote_amount / NATIVE_PRICE
+            : firstBuyPoint?.quote_amount
+          : 0;
 
       const tradedTimestamp = firstBuyPoint?.timestamp;
       if (!tradedTimestamp) {
@@ -1495,11 +1557,10 @@ const filterTrades = () => {
       }
 
       if (firstBuyPoint) {
-        const firstBuyMCFilter =
-          CHAIN === "sol"
-            ? (firstBuyPoint?.token?.total_supply * firstBuyPoint?.price_usd) /
-              1000
-            : (firstBuyPoint?.price_usd * token?.circulating_supply) / 1000;
+        const firstBuyMCFilter = !IS_EVM
+          ? (firstBuyPoint?.token?.total_supply * firstBuyPoint?.price_usd) /
+            1000
+          : (firstBuyPoint?.price_usd * token?.circulating_supply) / 1000;
 
         // Check MC Filter
         if (minPrice && firstBuyMCFilter < minPrice) {
@@ -1756,6 +1817,76 @@ const copyFilteredTokensWithHATH = async () => {
   }
 };
 
+const parseRowPnl = (list) => {
+  const sellTd = list.querySelector("td:nth-child(9)");
+  const link = list.querySelector("td:nth-child(1)>a");
+  if (!sellTd || !link) return null;
+
+  const tokenAddress = link.href.split("?")[0].split("/").pop();
+  const tokenNameEl = link.querySelector(
+    "div:nth-child(2) > div:nth-child(2) > div > div:nth-child(1) > div",
+  );
+  const tokenName = tokenNameEl?.textContent?.trim() || "";
+  let aPNL = null;
+  let hPNL = null;
+
+  if (
+    sellTd.textContent.includes("H PNL") ||
+    sellTd.textContent.includes("A PNL")
+  ) {
+    const paragraphs = sellTd.querySelectorAll("p");
+    for (const p of paragraphs) {
+      if (p.textContent.includes("H PNL")) {
+        const pnlMatch = p.textContent.match(/H PNL:\s*([\d.]+)%/);
+        if (pnlMatch?.[1]) hPNL = parseFloat(pnlMatch[1]);
+      } else if (p.textContent.includes("A PNL")) {
+        const pnlMatch = p.textContent.match(/A PNL:\s*([\d.]+)%/);
+        if (pnlMatch?.[1]) aPNL = parseFloat(pnlMatch[1]);
+      }
+    }
+  }
+
+  return { tokenAddress, tokenName, aPNL, hPNL };
+};
+
+const exportHighPnlTokenAddresses = () => {
+  const tokenList = getFilteredInRows();
+  const rows = [];
+  const tab = "\t";
+
+  for (const list of tokenList) {
+    const data = parseRowPnl(list);
+    if (!data) continue;
+    const { tokenAddress, tokenName, aPNL, hPNL } = data;
+    if ((aPNL !== null && aPNL > 100) || (hPNL !== null && hPNL > 100)) {
+      const pnlValues = [aPNL, hPNL].filter((v) => v !== null);
+      const maxPnl = Math.max(...pnlValues);
+      rows.push(`${tokenAddress}${tab}${tokenName}${tab}${maxPnl.toFixed(0)}%`);
+    }
+  }
+
+  if (rows.length === 0) {
+    console.log("No tokens with A PNL or H PNL over 100% found");
+    return;
+  }
+
+  const output = rows.join("\n");
+
+  navigator.clipboard
+    .writeText(output)
+    .then(() => {
+      const btn = document.getElementById("export-token-addresses-btn");
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = `<img src="${chrome.runtime.getURL("images/check.png")}" style="width: 16px; height: 16px;">`;
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+      }, 2000);
+    })
+    .catch((err) => {
+      console.error("Failed to copy token addresses to clipboard:", err);
+    });
+};
+
 const copySettings = () => {
   // Get filter values
   const minPrice = document.getElementById("min-price").value;
@@ -1854,8 +1985,9 @@ const openGraphs = () => {
 
 const getDevTokens = async (devAddress) => {
   const baseParams = `device_id=${gmgnCrendentials.deviceId}&fp_did=${gmgnCrendentials.fpDid}&client_id=${gmgnCrendentials.clientId}&from_app=gmgn&app_ver=${gmgnCrendentials.appVer}&tz_name=${gmgnCrendentials.tzName}&tz_offset=${gmgnCrendentials.tzOffset}&app_lang=${gmgnCrendentials.appLang}&os=web`;
-  const extraParams =
-    CHAIN === "bsc" ? `&chain=${CHAIN}&address=${devAddress}` : "&worker=0";
+  const extraParams = IS_EVM
+    ? `&chain=${CHAIN}&address=${devAddress}`
+    : "&worker=0";
   const apiUrl = `https://gmgn.ai/api/v1/dev_created_tokens/${CHAIN}/${devAddress}?${baseParams}${extraParams}`;
   const response = await fetch(apiUrl, {
     method: "GET",
@@ -1904,9 +2036,9 @@ const main = async () => {
     // Get necessary data
     devTokens = await getDevTokens(makerAddress);
 
-    if (CHAIN === "bsc") {
+    if (chainConfig.priceSymbol) {
       try {
-        BNB_PRICE = parseFloat(await getBNBPrice()) || BNB_PRICE;
+        NATIVE_PRICE = parseFloat(await getNativeTokenPrice()) || NATIVE_PRICE;
       } catch (_) {}
     }
     await getTargetDescription();
