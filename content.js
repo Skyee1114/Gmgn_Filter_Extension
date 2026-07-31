@@ -15,6 +15,7 @@ const CHAIN_CONFIG = {
     isEvm: false,
     nativeLabel: "SOL",
     buyThresholds: [0.5, 5],
+    buyAmountDecimals: 2,
     priceSymbol: null,
     defaultNativePrice: 0,
   },
@@ -22,6 +23,7 @@ const CHAIN_CONFIG = {
     isEvm: true,
     nativeLabel: "BNB",
     buyThresholds: [0.05, 0.5],
+    buyAmountDecimals: 2,
     priceSymbol: "BNBUSDT",
     defaultNativePrice: 1100,
   },
@@ -29,6 +31,7 @@ const CHAIN_CONFIG = {
     isEvm: true,
     nativeLabel: "ETH",
     buyThresholds: [0.01, 0.1],
+    buyAmountDecimals: 3,
     priceSymbol: "ETHUSDT",
     defaultNativePrice: 3500,
   },
@@ -553,6 +556,12 @@ const updateUIForTokens = async (
       }
     }
 
+    // Remove original buy MC (e.g. $4.78K) — custom div replaces it
+    const originalBuyMcP = boughtTd.querySelector(":scope > div > p:nth-child(2)");
+    if (originalBuyMcP) {
+      originalBuyMcP.remove();
+    }
+
     // Start Show First Buy Date
     if (firstBuyPoint) {
       const targetDiv = targetTr.querySelector("td:nth-child(8)>div");
@@ -593,8 +602,9 @@ const updateUIForTokens = async (
 
         // Show First Buy MC
         const nativeLabel = chainConfig.nativeLabel;
+        const buyAmountDecimals = chainConfig.buyAmountDecimals ?? 2;
         const newMCP = createNewPElement(
-          `${convertMCtoString(firstBuyMC)} - ${parseFloat(firstBuyAmount).toFixed(2)} ${nativeLabel}`,
+          `${convertMCtoString(firstBuyMC, 2)} - ${parseFloat(firstBuyAmount).toFixed(buyAmountDecimals)} ${nativeLabel}`,
           "13px",
           "#D4D4D4FF",
         );
@@ -606,7 +616,39 @@ const updateUIForTokens = async (
 
   const sellTd = targetTr.querySelector("td:nth-child(9)");
   if (sellTd) {
-    if (MCCandles && MCCandles.length > 0) {
+    // Original sell amount left, A/H PNL right
+    let sellLayout = sellTd.querySelector(":scope > .sell-pnl-layout");
+    if (!sellLayout) {
+      sellLayout = document.createElement("div");
+      sellLayout.className = "sell-pnl-layout";
+
+      const leftCol = document.createElement("div");
+      leftCol.className = "sell-original";
+
+      const rightCol = document.createElement("div");
+      rightCol.className = "sell-pnl";
+
+      Array.from(sellTd.childNodes).forEach((child) => {
+        const isPnl =
+          child.nodeType === 1 &&
+          child.tagName === "P" &&
+          (child.textContent.includes("A PNL") ||
+            child.textContent.includes("H PNL"));
+        if (isPnl) {
+          rightCol.appendChild(child);
+        } else {
+          leftCol.appendChild(child);
+        }
+      });
+
+      sellLayout.appendChild(leftCol);
+      sellLayout.appendChild(rightCol);
+      sellTd.appendChild(sellLayout);
+    }
+
+    const pnlCol = sellLayout.querySelector(".sell-pnl");
+
+    if (MCCandles && MCCandles.length > 0 && !pnlCol.querySelector("[data-pnl='A']")) {
       let ath_date = null;
       // Calculate ATH from Maccandles
       const ATH = (
@@ -645,7 +687,8 @@ const updateUIForTokens = async (
         "13px",
         color,
       );
-      sellTd.appendChild(newP);
+      newP.dataset.pnl = "A";
+      pnlCol.appendChild(newP);
 
       // Change first td's background color as color
       const firstTd = targetTr.querySelector("td:nth-child(1)");
@@ -658,7 +701,7 @@ const updateUIForTokens = async (
       }
     }
 
-    if (hMCCandles && hMCCandles.length > 0) {
+    if (hMCCandles && hMCCandles.length > 0 && !pnlCol.querySelector("[data-pnl='H']")) {
       let hATH_date = null;
       // Calculate ATH from Maccandles
       const ATH = (
@@ -696,7 +739,8 @@ const updateUIForTokens = async (
         "13px",
         color,
       );
-      sellTd.appendChild(newP);
+      newP.dataset.pnl = "H";
+      pnlCol.appendChild(newP);
 
       // Change first td's background color as color
       const firstTd = targetTr.querySelector("td:nth-child(1)");
@@ -710,9 +754,36 @@ const updateUIForTokens = async (
     }
   }
 
+  // Hide Share column cell
+  const shareTd = targetTr.querySelector(
+    'td:has([data-icon*="IconSharetoken"])',
+  );
+  if (shareTd) {
+    shareTd.style.display = "none";
+  }
+
   const targetDiv = targetTr.querySelector(
     "td:nth-child(1)>a>div:nth-child(2)>div:nth-child(2)>div>div:nth-child(1)",
   );
+
+  // Enlarge GMGN platform badge on token avatar (10px → 18px)
+  const platformBadge = targetTr.querySelector(
+    'td:nth-child(1) a.absolute.rounded-full[target="_blank"]',
+  );
+  if (platformBadge) {
+    platformBadge.style.width = "18px";
+    platformBadge.style.height = "18px";
+    platformBadge.style.minWidth = "18px";
+    platformBadge.style.right = "-4px";
+    platformBadge.style.bottom = "-4px";
+    const badgeIcon = platformBadge.querySelector("svg, img");
+    if (badgeIcon) {
+      badgeIcon.setAttribute("width", "11");
+      badgeIcon.setAttribute("height", "11");
+      badgeIcon.style.width = "11px";
+      badgeIcon.style.height = "11px";
+    }
+  }
 
   const newCustomDiv = document.createElement("div");
   newCustomDiv.className = "custom-div"; // Add a unique class to identify the div
@@ -720,27 +791,6 @@ const updateUIForTokens = async (
   newCustomDiv.style.display = "flex";
   newCustomDiv.style.gap = "4px";
   newCustomDiv.style.alignItems = "center";
-
-  // Show Platform icon
-  if (launchpadPlatform) {
-    let imgSrc = platforms.find((p) => p.value === launchpadPlatform)?.icon;
-    if (imgSrc) {
-      const newImg = createNewImgElement(imgSrc, "14px", "");
-      if (isMigrated) {
-        // Add border into launchpad icon
-        const newDiv = document.createElement("div");
-        newDiv.style.padding = "1px";
-        newDiv.style.border = "2px solid transparent";
-        newDiv.style.borderRadius = "3px";
-        newDiv.style.border = "2px solid #A0EBAA";
-        newDiv.appendChild(newImg);
-        newCustomDiv.appendChild(newDiv);
-      } else {
-        newCustomDiv.appendChild(newImg);
-      }
-    }
-  }
-  // End Show Platform icon
 
   // Check if target is token sniper
   if (firstBuyPoint && tokenCreatedAt) {
@@ -776,35 +826,6 @@ const updateUIForTokens = async (
     blockIcon.style.height = "13px";
     blockIcon.style.objectFit = "contain";
     newCustomDiv.appendChild(blockIcon);
-  }
-
-  // Show Created At Time
-  const targetDiv1 = targetTr.querySelector(
-    "td:nth-child(1)>a>div:nth-child(2)>div:nth-child(2)>div",
-  );
-
-  // Create the new div if it doesn't exist
-  const newCustomDiv1 = document.createElement("div");
-  newCustomDiv1.className = "custom-div"; // Add a unique class to identify the div
-  targetDiv1.appendChild(newCustomDiv1);
-
-  if (tokenCreatedAt) {
-    const text = `C: ${convertDateToShow(tokenCreatedAt)}`;
-    const newP = createNewPElement(text, "11px", "#D6D6D6FF");
-    newCustomDiv1.appendChild(newP);
-  }
-  // ---------  End Show Created At Time ---------
-
-  // ---------  Show Migrated At Time ---------
-  if (isMigrated && tokenMigratedAt) {
-    const deltaTime = convertTimestampToTimeValue(
-      (new Date(tokenMigratedAt).getTime() -
-        new Date(tokenCreatedAt).getTime()) /
-        1000,
-    );
-    const text = `M: ${convertDateToShow(tokenMigratedAt)} ${deltaTime ? `(${deltaTime})` : ""}`;
-    const newP = createNewPElement(text, "11px", "#D6D6D6FF");
-    newCustomDiv1.appendChild(newP);
   }
 
   if (firstBuyPoint && lastSellPoint) {
@@ -880,11 +901,29 @@ const checkTableTokens = async (row) => {
   }
 };
 
+// Hide Share header/column in the trades table
+function hideShareColumn(table) {
+  if (!table) return;
+  table.querySelectorAll("thead th, .g-table-thead th, th").forEach((th) => {
+    if (/\bShare\b/i.test(th.textContent || "")) {
+      th.style.display = "none";
+    }
+  });
+  table
+    .querySelectorAll('td:has([data-icon*="IconSharetoken"])')
+    .forEach((td) => {
+      td.style.display = "none";
+    });
+}
+
 // Function to observe table changes
 function observeTable(table) {
   if (!table) return;
 
+  hideShareColumn(table);
+
   setInterval(() => {
+    hideShareColumn(table);
     const existingRows = Array.from(table.querySelectorAll("tbody tr")).slice(
       checkedCount,
     );

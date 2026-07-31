@@ -229,3 +229,31 @@ table.custom-table {
 .platform-image-wrapper:hover {
   background-color: rgba(255, 255, 255, 0.05);
 }
+
+/* Sell column: original left, A/H PNL right */
+.sell-pnl-layout {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.sell-original {
+  flex-shrink: 0;
+  width: 80px;
+}
+
+.sell-pnl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Hide Share column */
+tr.g-table-row > td:has([data-icon*="IconSharetoken"]) {
+  display: none !important;
+}

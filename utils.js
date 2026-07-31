@@ -3,11 +3,14 @@
  * Loaded before content.js via manifest.
  */
 
-const convertMCtoString = (price) => {
-  if (price >= 1000000) return (price / 1000000).toFixed(1) + "B";
-  if (price >= 1000) return (price / 1000).toFixed(1) + "M";
+const convertMCtoString = (price, decimals = 1) => {
+  if (price >= 1000000) return (price / 1000000).toFixed(decimals) + "B";
+  if (price >= 1000) return (price / 1000).toFixed(decimals) + "M";
   if (price < 1000) {
-    return (price % 1 === 0 ? price : price.toFixed(1)) + "K";
+    return (
+      (price % 1 === 0 && decimals === 1 ? price : price.toFixed(decimals)) +
+      "K"
+    );
   }
   return price;
 };
