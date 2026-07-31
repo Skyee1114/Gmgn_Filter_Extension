@@ -542,20 +542,6 @@ const updateUIForTokens = async (
       boughtTd.style.setProperty("background-color", "#313131", "important");
     }
 
-    // Change color of buy amount based on first buy amount
-    const buyAmountP = boughtTd.querySelector("div > p:nth-child(1)");
-    const [lowThreshold, highThreshold] = chainConfig.buyThresholds;
-
-    if (buyAmountP) {
-      if (firstBuyAmount < lowThreshold) {
-        buyAmountP.style.setProperty("color", "#FF9EA8");
-      } else if (firstBuyAmount > highThreshold) {
-        buyAmountP.style.setProperty("color", "#A0EBAA");
-      } else {
-        buyAmountP.style.setProperty("color", "#d3d3d3ff");
-      }
-    }
-
     // Remove original buy MC (e.g. $4.78K) — custom div replaces it
     const originalBuyMcP = boughtTd.querySelector(":scope > div > p:nth-child(2)");
     if (originalBuyMcP) {
@@ -600,14 +586,26 @@ const updateUIForTokens = async (
         const newP = createNewPElement(textContent, "13px", color);
         newCustomDiv.appendChild(newP);
 
-        // Show First Buy MC
+        // Show First Buy MC — color only the buy amount (e.g. 0.39 SOL)
         const nativeLabel = chainConfig.nativeLabel;
         const buyAmountDecimals = chainConfig.buyAmountDecimals ?? 2;
-        const newMCP = createNewPElement(
-          `${convertMCtoString(firstBuyMC, 2)} - ${parseFloat(firstBuyAmount).toFixed(buyAmountDecimals)} ${nativeLabel}`,
-          "13px",
-          "#D4D4D4FF",
+        const [lowThreshold, highThreshold] = chainConfig.buyThresholds;
+        let firstBuyAmountColor = "#D4D4D4FF";
+        if (firstBuyAmount < lowThreshold) {
+          firstBuyAmountColor = "#FF9EA8";
+        } else if (firstBuyAmount > highThreshold) {
+          firstBuyAmountColor = "#A0EBAA";
+        }
+        const newMCP = document.createElement("p");
+        newMCP.style.fontSize = "13px";
+        newMCP.style.color = "#D4D4D4FF";
+        newMCP.appendChild(
+          document.createTextNode(`${convertMCtoString(firstBuyMC, 2)} - `),
         );
+        const amountSpan = document.createElement("span");
+        amountSpan.style.color = firstBuyAmountColor;
+        amountSpan.textContent = `${parseFloat(firstBuyAmount).toFixed(buyAmountDecimals)} ${nativeLabel}`;
+        newMCP.appendChild(amountSpan);
         newCustomDiv.appendChild(newMCP);
       }
     }
