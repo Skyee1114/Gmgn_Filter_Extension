@@ -319,6 +319,23 @@ const capturePlatformCollapseState = () => {
   return state;
 };
 
+const PLATFORM_COLLAPSE_KEY = "gmgnPlatformCollapse";
+
+const loadSavedPlatformCollapse = () => {
+  try {
+    return JSON.parse(localStorage.getItem(PLATFORM_COLLAPSE_KEY)) || {};
+  } catch (_) {
+    return {};
+  }
+};
+
+const persistPlatformCollapseState = () => {
+  const live = capturePlatformCollapseState();
+  if (Object.keys(live).length === 0) return;
+  const merged = { ...loadSavedPlatformCollapse(), ...live };
+  localStorage.setItem(PLATFORM_COLLAPSE_KEY, JSON.stringify(merged));
+};
+
 const restorePlatformSelection = (saved) => {
   if (!saved) return;
 
@@ -426,8 +443,9 @@ const renderPlatformCheckboxes = () => {
   if (!container) return;
 
   const previous = capturePlatformSelection();
-  const collapseState = capturePlatformCollapseState();
-  const hadUi = Object.keys(collapseState).length > 0;
+  const liveCollapse = capturePlatformCollapseState();
+  // Live UI wins over saved; saved restores after page reload
+  const collapseState = { ...loadSavedPlatformCollapse(), ...liveCollapse };
 
   container.innerHTML = "";
   container.className = "platforms-panel";
@@ -537,12 +555,17 @@ const renderPlatformCheckboxes = () => {
     section.appendChild(grid);
     container.appendChild(section);
 
-    const setExpanded = (expanded) => {
+    const setExpanded = (expanded, persist = true) => {
       section.classList.toggle("is-collapsed", !expanded);
       toggleBtn.innerHTML = expanded ? "▾" : "▸";
       toggleBtn.dataset.collapsed = expanded ? "false" : "true";
+      if (persist) persistPlatformCollapseState();
     };
-    setExpanded(hadUi ? !!collapseState[collapseId] : true);
+    const initialExpanded =
+      collapseState[collapseId] !== undefined
+        ? !!collapseState[collapseId]
+        : true;
+    setExpanded(initialExpanded, false);
 
     toggleBtn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1444,23 +1467,15 @@ const showFilterModal = () => {
  */
 function drawFilterModal() {
   function addDoublePressHandler() {
-    let lastKeyPressTime = 0; // To store the time of the last key press
-    let lastCtrlCPressTime = 0; // For Ctrl+Double-C (copy ATH)
+    let lastKeyPressTime = 0; // Double-B (toggle filter modal)
+    let lastFKeyPressTime = 0; // Double-F (apply loaded filters)
+    let lastCKeyPressTime = 0; // Double-C (copy ATH)
     const doublePressDelay = 300; // Time in milliseconds to consider it a double press
 
     document.addEventListener("keydown", function (event) {
-      // Ctrl+Double-C: copy ATH to clipboard
-      if ((event.key === "c" || event.key === "C") && event.ctrlKey) {
-        const currentTime = new Date().getTime();
-        if (currentTime - lastCtrlCPressTime <= doublePressDelay) {
-          if (
-            window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)
-          ) {
-            event.preventDefault();
-            copyFilteredTokensWithHATH();
-          }
-        }
-        lastCtrlCPressTime = currentTime;
+      // Ignore shortcuts while typing in form fields
+      if (event.target.closest("input, textarea, select, [contenteditable]")) {
+        return;
       }
 
       // Check if the pressed key is 'B'
@@ -1483,6 +1498,35 @@ function drawFilterModal() {
 
         // Update the last key press time
         lastKeyPressTime = currentTime;
+      }
+
+      // Double-F: load saved filter values and apply filter
+      if ((event.key === "f" || event.key === "F") && !event.ctrlKey && !event.metaKey) {
+        const currentTime = new Date().getTime();
+        if (currentTime - lastFKeyPressTime <= doublePressDelay) {
+          if (
+            window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)
+          ) {
+            event.preventDefault();
+            loadFilterValues();
+            filterTrades();
+          }
+        }
+        lastFKeyPressTime = currentTime;
+      }
+
+      // Double-C: copy ATH to clipboard
+      if ((event.key === "c" || event.key === "C") && !event.ctrlKey && !event.metaKey) {
+        const currentTime = new Date().getTime();
+        if (currentTime - lastCKeyPressTime <= doublePressDelay) {
+          if (
+            window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)
+          ) {
+            event.preventDefault();
+            copyFilteredTokensWithHATH();
+          }
+        }
+        lastCKeyPressTime = currentTime;
       }
     });
   }
@@ -1512,7 +1556,22 @@ function drawFilterModal() {
         <div class="modal-content">
           <button class="close-modal-btn" title="Close Modal">&times;</button>
           <div class="filter-modal-header">
-            <h2 class="filter-modal-title">Filter</h2>
+            <div class="filter-modal-title-row">
+              <h2 class="filter-modal-title">Filter</h2>
+              <span class="filter-hotkey-help" tabindex="0" aria-label="Hotkey help">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span class="filter-hotkey-tooltip" role="tooltip">
+                  <span class="filter-hotkey-row"><kbd>B</kbd><kbd>B</kbd><span>Open / close filter</span></span>
+                  <span class="filter-hotkey-row"><kbd>F</kbd><kbd>F</kbd><span>Apply saved filters</span></span>
+                  <span class="filter-hotkey-row"><kbd>C</kbd><kbd>C</kbd><span>Copy ATH</span></span>
+                  <span class="filter-hotkey-row"><kbd>Enter</kbd><span>Apply filter (in modal)</span></span>
+                </span>
+              </span>
+            </div>
             <p class="filter-modal-subtitle">Refine trades by MC, buy size, age, and platform</p>
           </div>
           <div class="filter-fields">
