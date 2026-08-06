@@ -56,7 +56,8 @@ let isTypeACalled = false;
 let devTokens = null;
 let checkedCount = 0;
 let lastClipboardContent = "";
-let blacklistTokens = [];
+/** Lowercased fake token addresses for the current chain. */
+let fakeTokens = [];
 let NATIVE_PRICE = chainConfig.defaultNativePrice;
 let targetDescription = "";
 let settingJson = {};
@@ -691,32 +692,41 @@ const schedulePlatformsRefresh = () => {
 
 const excludeTokens = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"];
 
-const getBlacklistTokens = async () => {
-  // Send message to background script to fetch blacklist tokens
-  await chrome.runtime.sendMessage(
-    {
-      action: "getBlacklistTokens",
-    },
-    (response) => {
+const FAKE_TOKEN_CHAIN_MAP = {
+  sol: "sol",
+  bsc: "bsc",
+  robinhood: "rbh",
+};
+
+const getFakeTokens = () =>
+  new Promise((resolve) => {
+    chrome.runtime.sendMessage({ action: "getFakeTokens" }, (response) => {
       if (chrome.runtime.lastError) {
         console.error(
           "Error communicating with background script:",
           chrome.runtime.lastError,
         );
+        fakeTokens = [];
+        resolve([]);
         return;
       }
 
       if (response && response.success) {
-        blacklistTokens = response.data;
+        const apiChain = FAKE_TOKEN_CHAIN_MAP[CHAIN] || CHAIN;
+        fakeTokens = (response.tokens || [])
+          .filter((t) => !t.chain || t.chain === apiChain || t.chain === CHAIN)
+          .map((t) => String(t.tokenAddress || "").toLowerCase())
+          .filter(Boolean);
       } else {
         console.error(
-          "Failed to fetch blacklist tokens:",
+          "Failed to fetch fake tokens:",
           response?.error || "Unknown error",
         );
+        fakeTokens = [];
       }
-    },
-  );
-};
+      resolve(fakeTokens);
+    });
+  });
 
 const getMCapCandles = async (tokenAddress) => {
   const token = tradedTokens.find((t) => t.address == tokenAddress);
@@ -1300,15 +1310,14 @@ const updateUIForTokens = async (
     newCustomDiv.appendChild(newImg);
   }
 
-  // if token address is in black token, set tokenname text as red
-  if (blacklistTokens.includes(tokenAddress)) {
-    // Add my extension folder /images/block.png
-    const blockIcon = document.createElement("img");
-    blockIcon.src = chrome.runtime.getURL("images/block.png");
-    blockIcon.style.width = "13px";
-    blockIcon.style.height = "13px";
-    blockIcon.style.objectFit = "contain";
-    newCustomDiv.appendChild(blockIcon);
+  // Fake token icon — immediately to the right of the creator icon
+  if (fakeTokens.includes(String(tokenAddress || "").toLowerCase())) {
+    const fakeIcon = createNewImgElement(
+      chrome.runtime.getURL("images/fake.svg"),
+      "13px",
+      "Fake Token",
+    );
+    newCustomDiv.appendChild(fakeIcon);
   }
 
   if (firstBuyPoint && lastSellPoint) {
@@ -2209,6 +2218,7 @@ const main = async () => {
 
     // Get necessary data
     devTokens = await getDevTokens(makerAddress);
+    await getFakeTokens();
 
     if (chainConfig.priceSymbol) {
       try {
@@ -2376,7 +2386,6 @@ const clearFilterValues = () => {
 };
 
 const getTargetDescription = async () => {
-  // Send message to background script to fetch blacklist tokens
   await chrome.runtime.sendMessage(
     {
       action: "getTargetDescription",

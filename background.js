@@ -2,16 +2,14 @@ const SECURITY_KEY = "KLSDJFGOSDI4258";
 const SERVER_IP = "88.198.1.9";
 
 const API_URLS = {
-  getBlacklistTokens: `http://${SERVER_IP}:4000/getBlacklistTokens`,
+  getFakeTokens: `http://${SERVER_IP}:4000/fakeTokens`,
   getTargetDescription: `http://${SERVER_IP}:4000/target`,
 };
 
 // Background script to handle API calls
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === "getBlacklistTokens") {
-    console.log("Fetching blacklist tokens");
-
-    const apiUrl = `${API_URLS.getBlacklistTokens}?securityKey=${SECURITY_KEY}`;
+  if (request.action === "getFakeTokens") {
+    const apiUrl = `${API_URLS.getFakeTokens}?securityKey=${SECURITY_KEY}`;
 
     fetch(apiUrl, {
       method: "GET",
@@ -29,7 +27,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         sendResponse(data);
       })
       .catch((error) => {
-        console.error("Error fetching blacklist tokens:", error.message);
+        console.error("Error fetching fake tokens:", error.message);
         sendResponse({
           success: false,
           error: error.message,

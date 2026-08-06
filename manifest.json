@@ -52,7 +52,7 @@
         "images/logo.png",
         "images/logo-white.png",
         "images/check.png",
-        "images/block.png"
+        "images/fake.svg"
       ],
       "matches": [
         "https://gmgn.ai/*"
