@@ -62,32 +62,6 @@ let targetDescription = "";
 let settingJson = {};
 let filterModal = null;
 
-const bagsImg = "https://bags.fm/assets/images/bags-icon.png";
-const pumpfunImg = "https://mevx.io/images/exchanges/pumpfun.png";
-const mayhemImg = "https://mevx.io/images/exchanges/mayhem.svg";
-const pumpswapImg = "https://mevx.io/images/exchanges/pumpswap.webp";
-const boopImg = `data: image / png; base64, iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAADAFBMVEUAAAABj8cBkMgAj8cBkMgCj8cAj88BkMkCkMkCj8cBkMgBkMgAj8cAj8cBkMkHlcwBkckEk8sCkckOmc4BkMgDj8kAj8kIj8ctMTcoLDIkKS4mKzAsv + 8CkcpESk8uwfIiJisjJywww / M6P0Ult + pDSE0twPEzxvU0OT9GTFEis + Y3PEEGlc0ElMssMDUDk8tARUsxxPQrve42O0AxNjsqLzQwNDoer + JBR0w9QkgzOD0vMzkhJSonuusKmdAHl847QUYpLjQImM8Ml84FlcwBkMhHTVM2yPcqu + 0ou + 0XqNwNntQVpdqa5 + QereA5PkNP0PmbpvQgseQaqt4lqdkRodY / REk4O0RHw + 2ayewys + IarN8PoNUMm9JVSmhb0vmbm / c9yPaal / MvuuoltuhJRFhCSE0zMz83xvVOyvQSo9kbo9c3X29JzPdWz / ZLxvA + wu49vusjtecsr + AsrdoXn9IPnNIKmtFiVH9fVHsuRE9V0fmbkPlDyvZDyPOasfGax + w4ves1u + mWkemZ3OcqtOQ2tuMkseMmrt6TwdoTnNCLedCJs8QRkMB + h7QviqpvYphrdpJpWI9lVoddVXhXSm4uT102TVcxRlFFRVFAOk48N0o8PkhTy / Q6xvQzwvI / xfE4we + avO8vve1CwOya0emVnOc9uuYutuWXyeQuseAYodUpptESms4Hl80KkcUrnMSBebuBnbcPhbNzcqFvXqAgfJ4xfZcYc5dsbJIhbIkeaIU0ZncpXHEpV2pQSWVJSVdISFVDO1I + PEo0QEg3NUSZjfSXn + 2VpOWRiN6Uytsdp9qQx86NvsyFfsSIjsKFsLwjkrl7e655fqp4kakif6EWeaFxd6Fzfp8adZowd5Fpa41laYgrbYY0boMsZntaS3U0XGtMSFs4Rk6au++Sgt + QmNiMfdWNkdGLrsmJmMeKescXlsWEo74ckr6ChLp / b7qEr7mCqLkvlbiAbrQSf6kmgqRzZqIsf50bbo8bbo4lb4wkb4whY31ORWBHPVfetDdIAAAAGHRSTlMAQN8gv2AQ75CAn3CAMM / fX + 9 / 789QUCBHUwG3AAAFqElEQVRIx + 2Wd1xSURTHE1Axsz1wYIMsCwQSBZQgCypUwlAEEhVJzFFuLbW9yz3SHO29995777333nuv83ivQE2sP / t8 + nLn755zz + W9d999df6D0aKqYPHHrtaWQlxjY8GGQKPVxf + Rb93FUzVT5QRDsIZNVBrNOJzNH / gS5XHaKG10MuGn0EwYPywqaqiqQe2xrTOjpzs4tGs3TE5EBXwD1UwHUGaMw9X2z / HCxNlisdjbe / YcoZlewQWNRASxawJMZ5r6i8LbooSPw5lbWVkT + ye2xRgJ05nCvP + ojii68Pj5QUCyamQ4Jo0NIph0xo0bz + FwxiZEazSDe2MM1mimJoRzgAVLzU0FTp2gliZGD + 49VNvTgFY7NHZwXPz4AGkKzlTglIDEuFhtVPtq9NTGxqmkE0yENs8Mio6d1r4T8qtE + /aQo4bGzZcTarxNuPnR09qYICo2PrNhDb4N5gyb3tIk04fFCxv+Pq5qRst27RzQhFZQYAJWtZym+u3Nxi2a4fCLBUvy1l/bMgBhy6W8FSmGkZmqRtWf8cbyBAdXlJT1A257KLhOjo6OHSBzuQqvyddeu2LMTCZUf6bnuIq9AfGKmxSFk2OHHsZ0cOR6TF6fAqNib9eEVOuqm3jRbL43n8 + X36QwHTtUB5agmJzH54ORONHSokrgkfy2bfn8vNuKfo41wfXaIueD0aj + VpUDJ + s30yU / ppOTU79 + SKFPaONnBWtfgpgFNa3kbDlKp0vSffAr28nl7gxNL77lxORymUwoIDO5O0LTQ3c4cXfs9CiZkKTTjco0vl1mqci2W7KH + T6rsChr35Ahd9PKFAoFEyP9PkhZRWlZL8ooV5OSknRy43UTJ3T09 + 94nVJ2MCysb1jf0aPD + hYyPTAU6dA9CHLfsNERHtSTyM42vluEZH9//xUsL4/tb/bLjt24FbpSNi/UCyNinuxYaARIssehHl6UbWC6wMXC6C+Pha1+3Y9CoaQNP/DNi0KJeDB8DVR6ioYfiKCAdG94PtJlHeZwxgttDOeBcLyUIy2lUv2oG2cdn+JH9fNbMyt3CtKnUilr7jxHmlNOzTpFQZR3Uo5/qrnhegk4UmmqM5XFYm0c8Wg31JTTI3KVUFNZVOX5Ecd3s0DKHXFayQLtqlotXWxtcB4oVatPejoD2xcunKR0Zm2fOPcKyxmleC4iKYsnzp2k729Vq9X9rYycAwICzrp5AsozYw5dSL88cczDcmdPmA6K3atAmrRx4pin5Z4IpWBc2dnH56ybnl2reiEcTVtbqFQWrt3lXLS2GJMiUIsMHx8fY2cB9Ne58XhsSOWXXx7JLtj1fb8sP18mW5k/T3ajouDEkRNXytkwDgYlYLzY4Iyn+Ugkz9xIKOzIvXvZpMjzfTByK0i8yL2RPGyYt1UikQw0eos2OgzCHhIdG4cGnV5RkJ1dkPYq+0wFCXowhGY6b50kRmL8LiIExsTEfCa5d3XvCgmyOzRJkZHIMkjQRXV3JNE9n8TESCyNz1VhYGDg0j3utrXD+wKmA+saf3JYBgYHB69j29rXgq17KRgG0iq9Qa26Bfv6+m5i29qZxJ5emuMb7CuofGRZ4EJ8Me/WNWNPL8kBqxBylZevGXlQSMigQTkZJPvWrTp37twKLSChLcDOlr0pJATMRPXqVKEeWSAQDBIILmaQIDp4IA4GV1gxe2uOAEEEV6u6dzdBN4SL29xI7vZ2MANKazs7WxI7Y/Pybnpc6v7+203UBWX5ua8lbmweiQ6QeGy3jG0fV3dZho6R69V0xDJEtF+sfrthw+bNnzacW72cRhPRlsFPRGPgzGo+3XFkhotI5MJwQWGIoBCJ9CXStaxnYfJzqD6ZTGaQGZAQkA4DE8ioq0nwxPrdu5Or0h1HxBZcq39zIgFm+AmOQDTH1/k78DZmgA2+zn/+fX4ALL8nVSLtBloAAAAASUVORK5CYII=`;
-const launchlabImg = "https://img-v1.raydium.io/share/launch_icon.png";
-const believeImg =
-  "	https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Flaunchpad%2Fdark%2Fbelieve.png&w=16&q=75";
-const letsbonkImg = "https://bonk.fun/logos/bonk_fun.png";
-const solanaImg = "https://gmgn.ai/static/img/solana.webp";
-const meteoraImg = "https://www.meteora.ag/icons/v2.svg";
-const heavenImg = "https://heaven.xyz/_next/image?url=%2Flogo.gif&w=64&q=75";
-const moonshotImg = "https://moon.it/logo-icon.svg";
-const sugarImg = "https://sugar.money/images/doughnut-2.png";
-const jupStudioImg =
-  "https://jup.ag/_next/image?url=%2Fsvg%2Fjupiter-logo.png&w=96&q=75";
-const FOURMEME_IMG = "https://mevx.io/images/exchanges/fourmeme.svg";
-const BNB_IMG = "https://gmgn.ai/static/img/bsc.svg";
-const FLAP_IMG = "https://cdn.mevx.io/assets/icon/flap.svg";
-const BINANCE_EXECLUSIVE_IMG =
-  "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Fbinance_16px_dark_s.png&w=64&q=75";
-const NOXA_IMG =
-  "https://gmgn.ai/static/icons/icon_noxafun_16px_s.4ce1eb6e.webp";
-const UNISWAP_IMG =
-  "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Fexchange%2Funiswap.png&w=16&q=75";
-
 const getNativeTokenPrice = async () => {
   if (!chainConfig.priceSymbol) return null;
   const response = await fetch(
@@ -136,94 +110,584 @@ const gmgnCrendentials = {
   appLang: "en-US",
 };
 
-const platformsSOL = [
-  // Launchpads (match launchpad_platform)
-  { label: "Pump.fun", value: "Pump.fun", kind: "launchpad", icon: pumpfunImg },
-  {
-    label: "Mayhem",
-    value: "pump_mayhem",
-    kind: "launchpad",
-    icon: mayhemImg,
-  },
-  {
-    label: "letsbonk",
-    value: "letsbonk",
-    kind: "launchpad",
-    icon: letsbonkImg,
-  },
-  { label: "Boop", value: "boop", kind: "launchpad", icon: boopImg },
-  {
-    label: "Meteora Virtual Curve",
-    value: "meteora_virtual_curve",
-    kind: "launchpad",
-    icon: meteoraImg,
-  },
-  { label: "Believe", value: "believe", kind: "launchpad", icon: believeImg },
-  { label: "Bags", value: "bags", kind: "launchpad", icon: bagsImg },
-  { label: "Heaven", value: "heaven", kind: "launchpad", icon: heavenImg },
-  {
-    label: "Moonshot",
-    value: "Moonshot",
-    kind: "launchpad",
-    icon: moonshotImg,
-  },
-  { label: "Sugar", value: "sugar", kind: "launchpad", icon: sugarImg },
-  {
-    label: "Jup Studio",
-    value: "jup_studio",
-    kind: "launchpad",
-    icon: jupStudioImg,
-  },
 
-  // DEX (match token.pool.exchange)
-  { label: "Pump.fun AMM", value: "pump_amm", kind: "dex", icon: pumpswapImg },
-  { label: "PumpSwap", value: "pump", kind: "dex", icon: pumpswapImg },
-  { label: "Raydium V4", value: "ray_v4", kind: "dex", icon: launchlabImg },
-  { label: "Meteora AMM", value: "meteora_amm", kind: "dex", icon: meteoraImg },
-  {
-    label: "Meteora DAMM V2",
-    value: "meteora_damm_v2",
-    kind: "dex",
-    icon: meteoraImg,
-  },
-  { label: "Heaven", value: "heaven", kind: "dex", icon: heavenImg },
-];
-
-const platformsBSC = [
-  { label: "Flap", value: "flap", kind: "launchpad", icon: FLAP_IMG },
-  {
-    label: "Fourmeme",
-    value: "fourmeme",
-    kind: "launchpad",
-    icon: FOURMEME_IMG,
-  },
-  {
-    label: "Binance Execlusive",
-    value: "bn_fourmeme",
-    kind: "launchpad",
-    icon: BINANCE_EXECLUSIVE_IMG,
-  },
-  { label: "Fourmeme AMM", value: "pump_amm", kind: "dex", icon: FOURMEME_IMG },
-  { label: "Other", value: "other", kind: "dex", icon: null },
-];
-
-const platformsRobinhood = [
-  {
-    label: "Noxa.fun",
-    value: "noxa",
-    kind: "launchpad",
-    icon: NOXA_IMG,
-  },
-  { label: "Uniswap", value: "uniswap", kind: "dex", icon: UNISWAP_IMG },
-  { label: "Other", value: "other", kind: "dex", icon: null },
-];
-
-const platformsByChain = {
-  sol: platformsSOL,
-  bsc: platformsBSC,
-  robinhood: platformsRobinhood,
+/** Optional logo lookup only — not a filter catalog. */
+const PLATFORM_ICONS = {
+  "Pump.fun": "https://mevx.io/images/exchanges/pumpfun.png",
+  pump_mayhem: "https://mevx.io/images/exchanges/mayhem.svg",
+  letsbonk: "https://bonk.fun/logos/bonk_fun.png",
+  boop: "https://gmgn.ai/static/img/launchpad/dark/boop.png",
+  meteora_virtual_curve: "https://www.meteora.ag/icons/v2.svg",
+  believe:
+    "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Flaunchpad%2Fdark%2Fbelieve.png&w=16&q=75",
+  bags: "https://bags.fm/assets/images/bags-icon.png",
+  heaven: "https://heaven.xyz/_next/image?url=%2Flogo.gif&w=64&q=75",
+  Moonshot: "https://moon.it/logo-icon.svg",
+  sugar: "https://sugar.money/images/doughnut-2.png",
+  jup_studio:
+    "https://jup.ag/_next/image?url=%2Fsvg%2Fjupiter-logo.png&w=96&q=75",
+  pump_amm: "https://mevx.io/images/exchanges/pumpswap.webp",
+  pump: "https://mevx.io/images/exchanges/pumpswap.webp",
+  ray_v4: "https://img-v1.raydium.io/share/launch_icon.png",
+  meteora_amm: "https://www.meteora.ag/icons/v2.svg",
+  meteora_damm_v2: "https://www.meteora.ag/icons/v2.svg",
+  flap: "https://cdn.mevx.io/assets/icon/flap.svg",
+  fourmeme: "https://mevx.io/images/exchanges/fourmeme.svg",
+  bn_fourmeme:
+    "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Fbinance_16px_dark_s.png&w=64&q=75",
+  noxa: "https://gmgn.ai/static/icons/icon_noxafun_16px_s.4ce1eb6e.webp",
+  uniswap:
+    "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Fexchange%2Funiswap.png&w=16&q=75",
+  virtuals:
+    "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Flaunchpad%2Fdark%2Fvirtuals.png&w=16&q=75",
+  Virtuals:
+    "https://gmgn.ai/_next/image?url=%2Fstatic%2Fimg%2Flaunchpad%2Fdark%2Fvirtuals.png&w=16&q=75",
 };
-const platforms = platformsByChain[CHAIN] || platformsSOL;
+
+const getPlatformIcon = (value) => {
+  if (!value) return null;
+  if (PLATFORM_ICONS[value]) return PLATFORM_ICONS[value];
+  const lower = value.toLowerCase();
+  const hit = Object.entries(PLATFORM_ICONS).find(
+    ([k]) => k.toLowerCase() === lower,
+  );
+  if (hit) return hit[1];
+  // Best-effort GMGN static launchpad icon
+  const slug = lower.replace(/[^a-z0-9]+/g, "");
+  return `https://gmgn.ai/static/img/launchpad/dark/${slug}.png`;
+};
+
+/** Platforms seen on this address's traded tokens (merged with localStorage). */
+const getPlatformsStorageKey = () =>
+  `gmgnTradedPlatforms_${CHAIN}_${(makerAddress || "").toLowerCase()}`;
+
+const loadSavedPlatforms = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(getPlatformsStorageKey()) || "{}");
+    return {
+      launchpads: Array.isArray(raw.launchpads) ? raw.launchpads : [],
+      dexs: Array.isArray(raw.dexs) ? raw.dexs : [],
+    };
+  } catch (_) {
+    return { launchpads: [], dexs: [] };
+  }
+};
+
+const collectLivePlatforms = () => {
+  const launchpads = new Set();
+  const dexs = new Set();
+
+  launchpadInfos.forEach((info) => {
+    const lp = info?.launchpad?.launchpad;
+    if (lp) launchpads.add(lp);
+  });
+
+  tradedTokens.forEach((token) => {
+    const exchange = token?.pool?.exchange;
+    if (exchange) dexs.add(exchange);
+  });
+
+  return {
+    launchpads: [...launchpads],
+    dexs: [...dexs],
+  };
+};
+
+/** Count unique traded tokens per platform value. */
+const getPlatformTokenCounts = () => {
+  const launchpadCounts = {};
+  const dexCounts = {};
+  const allSets = {};
+
+  const bumpAll = (key, addr) => {
+    if (!key || !addr) return;
+    if (!allSets[key]) allSets[key] = new Set();
+    allSets[key].add(addr);
+  };
+
+  launchpadInfos.forEach((info) => {
+    const lp = info?.launchpad?.launchpad;
+    const addr = info?.address;
+    if (lp) {
+      launchpadCounts[lp] = (launchpadCounts[lp] || 0) + 1;
+      bumpAll(lp, addr);
+    }
+  });
+
+  tradedTokens.forEach((token) => {
+    const exchange = token?.pool?.exchange;
+    const addr = token?.address;
+    if (exchange) {
+      dexCounts[exchange] = (dexCounts[exchange] || 0) + 1;
+      bumpAll(exchange, addr);
+    }
+  });
+
+  const allCounts = {};
+  Object.entries(allSets).forEach(([key, set]) => {
+    allCounts[key] = set.size;
+  });
+
+  return { launchpadCounts, dexCounts, allCounts };
+};
+
+const getTradedPlatforms = () => {
+  const saved = loadSavedPlatforms();
+  const live = collectLivePlatforms();
+  const launchpads = [
+    ...new Set([...saved.launchpads, ...live.launchpads]),
+  ].sort((a, b) => a.localeCompare(b));
+  const dexs = [...new Set([...saved.dexs, ...live.dexs])].sort((a, b) =>
+    a.localeCompare(b),
+  );
+
+  return {
+    launchpads,
+    dexs,
+    all: [...new Set([...launchpads, ...dexs])].sort((a, b) =>
+      a.localeCompare(b),
+    ),
+  };
+};
+
+const persistTradedPlatforms = () => {
+  const { launchpads, dexs } = getTradedPlatforms();
+  localStorage.setItem(
+    getPlatformsStorageKey(),
+    JSON.stringify({
+      launchpads,
+      dexs,
+      updatedAt: Date.now(),
+    }),
+  );
+};
+
+/** Clear saved platform catalog for this chain + wallet, then refresh UI from live data. */
+const clearSavedPlatforms = () => {
+  localStorage.removeItem(getPlatformsStorageKey());
+  lastPlatformSignature = "";
+  if (document.getElementById("platforms-container")) {
+    renderPlatformCheckboxes();
+    lastPlatformSignature = getPlatformSignature();
+    // Re-save only platforms still present on the current page
+    const live = collectLivePlatforms();
+    if (live.launchpads.length > 0 || live.dexs.length > 0) {
+      persistTradedPlatforms();
+    }
+  }
+};
+
+const capturePlatformSelection = () => ({
+  platformAllLaunchpads:
+    document.getElementById("platform-all-launchpads")?.checked || false,
+  platformAllDex: document.getElementById("platform-all-dex")?.checked || false,
+  platformAllPlatforms:
+    document.getElementById("platform-all-platforms")?.checked || false,
+  selectedLaunchpads: Array.from(
+    document.querySelectorAll(
+      '#platforms-container .platform-image-wrapper[data-platform-kind="launchpad"].platform-selected',
+    ),
+  ).map((w) => w.dataset.platformValue),
+  selectedDexs: Array.from(
+    document.querySelectorAll(
+      '#platforms-container .platform-image-wrapper[data-platform-kind="dex"].platform-selected',
+    ),
+  ).map((w) => w.dataset.platformValue),
+  selectedPlatforms: Array.from(
+    document.querySelectorAll(
+      '#platforms-container .platform-image-wrapper[data-platform-kind="platform"].platform-selected',
+    ),
+  ).map((w) => w.dataset.platformValue),
+});
+
+const formatPlatformLabel = (value) => {
+  if (!value) return "";
+  return String(value)
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+};
+
+const capturePlatformCollapseState = () => {
+  const state = {};
+  document
+    .querySelectorAll("#platforms-container .platform-section")
+    .forEach((section) => {
+      const id = section.dataset.collapseId;
+      if (id) state[id] = !section.classList.contains("is-collapsed");
+    });
+  return state;
+};
+
+const restorePlatformSelection = (saved) => {
+  if (!saved) return;
+
+  const setChecked = (id, value) => {
+    const el = document.getElementById(id);
+    if (el && value !== undefined) el.checked = !!value;
+  };
+  setChecked("platform-all-launchpads", saved.platformAllLaunchpads);
+  setChecked("platform-all-dex", saved.platformAllDex);
+  setChecked("platform-all-platforms", saved.platformAllPlatforms);
+
+  const selectByKind = (values, kind) => {
+    (values || []).forEach((platform) => {
+      const wrapper = document.querySelector(
+        `.platform-image-wrapper[data-platform-id="platform-${kind}-${platform}"]`,
+      );
+      if (wrapper) wrapper.classList.add("platform-selected");
+    });
+  };
+
+  if (CHAIN === "sol") {
+    selectByKind(saved.selectedLaunchpads, "launchpad");
+    selectByKind(saved.selectedDexs, "dex");
+  } else {
+    selectByKind(saved.selectedPlatforms, "platform");
+    selectByKind(saved.selectedLaunchpads, "platform");
+    selectByKind(saved.selectedDexs, "platform");
+  }
+};
+
+const createPlatformChip = (id, value, kind, tokenCount = 0) => {
+  const wrapper = document.createElement("button");
+  wrapper.type = "button";
+  wrapper.className = "platform-image-wrapper platform-chip";
+  wrapper.dataset.platformId = id;
+  wrapper.dataset.platformValue = value;
+  wrapper.dataset.platformKind = kind;
+  wrapper.title = `${value} · ${tokenCount} token${tokenCount === 1 ? "" : "s"}`;
+
+  const iconUrl = getPlatformIcon(value);
+  if (iconUrl) {
+    const img = document.createElement("img");
+    img.src = iconUrl;
+    img.alt = "";
+    img.className = "platform-chip-icon";
+    img.onerror = () => {
+      img.remove();
+      if (!wrapper.querySelector(".platform-chip-fallback")) {
+        const fb = document.createElement("span");
+        fb.className = "platform-chip-fallback";
+        fb.textContent = (value || "?").slice(0, 1).toUpperCase();
+        wrapper.insertBefore(fb, wrapper.firstChild);
+      }
+    };
+    wrapper.appendChild(img);
+  } else {
+    const fb = document.createElement("span");
+    fb.className = "platform-chip-fallback";
+    fb.textContent = (value || "?").slice(0, 1).toUpperCase();
+    wrapper.appendChild(fb);
+  }
+
+  const label = document.createElement("span");
+  label.className = "platform-chip-label";
+  label.textContent = formatPlatformLabel(value);
+  wrapper.appendChild(label);
+
+  const badge = document.createElement("span");
+  badge.className = "platform-chip-badge";
+  badge.textContent = String(tokenCount);
+  wrapper.appendChild(badge);
+
+  return wrapper;
+};
+
+const updatePlatformSectionMeta = (section) => {
+  if (!section) return;
+  const chips = section.querySelectorAll(".platform-image-wrapper");
+  const selected = section.querySelectorAll(
+    ".platform-image-wrapper.platform-selected",
+  );
+  const countEl = section.querySelector(".platform-section-count");
+  const allCb = section.querySelector('input[type="checkbox"]');
+  if (countEl) {
+    countEl.textContent =
+      selected.length > 0 ? `${selected.length} selected` : `${chips.length}`;
+    countEl.classList.toggle("has-selection", selected.length > 0);
+  }
+  if (allCb && chips.length > 0) {
+    allCb.checked = Array.from(chips).every((c) =>
+      c.classList.contains("platform-selected"),
+    );
+    allCb.indeterminate =
+      selected.length > 0 && selected.length < chips.length;
+  }
+};
+
+/**
+ * Render platform filters from traded tokens.
+ * SOL: bonding curve (launchpad) + DEX groups.
+ * BSC / Robinhood: single platform list (no kind split).
+ */
+const renderPlatformCheckboxes = () => {
+  const container = document.getElementById("platforms-container");
+  if (!container) return;
+
+  const previous = capturePlatformSelection();
+  const collapseState = capturePlatformCollapseState();
+  const hadUi = Object.keys(collapseState).length > 0;
+
+  container.innerHTML = "";
+  container.className = "platforms-panel";
+
+  const { launchpads, dexs, all } = getTradedPlatforms();
+  const { launchpadCounts, dexCounts, allCounts } = getPlatformTokenCounts();
+  const splitByKind = CHAIN === "sol";
+
+  const countFor = (kind, value) => {
+    if (kind === "launchpad") return launchpadCounts[value] || 0;
+    if (kind === "dex") return dexCounts[value] || 0;
+    return allCounts[value] || 0;
+  };
+
+  // Hide platforms with no tokens on the current page (count 0)
+  const visibleLaunchpads = launchpads.filter((v) => countFor("launchpad", v) > 0);
+  const visibleDexs = dexs.filter((v) => countFor("dex", v) > 0);
+  const visibleAll = all.filter((v) => countFor("platform", v) > 0);
+
+  const createSection = ({
+    title,
+    checkboxId,
+    collapseId,
+    gridId,
+    values,
+    kind,
+    emptyText,
+  }) => {
+    const section = document.createElement("div");
+    section.className = "platform-section";
+    section.dataset.collapseId = collapseId;
+
+    const header = document.createElement("div");
+    header.className = "platform-section-header";
+
+    const left = document.createElement("div");
+    left.className = "platform-section-left";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.id = checkboxId;
+    checkbox.className = "platform-section-all";
+    checkbox.title = `Select all ${title}`;
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "platform-section-title-wrap";
+
+    const titleEl = document.createElement("span");
+    titleEl.className = "platform-section-title";
+    titleEl.textContent = title;
+
+    const countEl = document.createElement("span");
+    countEl.className = "platform-section-count";
+    countEl.textContent = String(values.length);
+
+    titleWrap.appendChild(titleEl);
+    titleWrap.appendChild(countEl);
+
+    left.appendChild(checkbox);
+    left.appendChild(titleWrap);
+
+    const right = document.createElement("div");
+    right.className = "platform-section-right";
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "platform-section-clear";
+    clearBtn.textContent = "Clear";
+    clearBtn.title = "Clear saved platforms list";
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "platform-section-toggle";
+    toggleBtn.id = collapseId;
+    toggleBtn.innerHTML = "▾";
+    toggleBtn.title = "Collapse / expand";
+
+    right.appendChild(clearBtn);
+    right.appendChild(toggleBtn);
+
+    header.appendChild(left);
+    header.appendChild(right);
+
+    const grid = document.createElement("div");
+    grid.id = gridId;
+    grid.className = "platform-chip-grid";
+
+    if (values.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "platform-empty";
+      empty.textContent = emptyText;
+      grid.appendChild(empty);
+    } else {
+      values.forEach((value) => {
+        grid.appendChild(
+          createPlatformChip(
+            `platform-${kind}-${value}`,
+            value,
+            kind,
+            countFor(kind, value),
+          ),
+        );
+      });
+    }
+
+    section.appendChild(header);
+    section.appendChild(grid);
+    container.appendChild(section);
+
+    const setExpanded = (expanded) => {
+      section.classList.toggle("is-collapsed", !expanded);
+      toggleBtn.innerHTML = expanded ? "▾" : "▸";
+      toggleBtn.dataset.collapsed = expanded ? "false" : "true";
+    };
+    setExpanded(hadUi ? !!collapseState[collapseId] : true);
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setExpanded(section.classList.contains("is-collapsed"));
+    });
+
+    titleWrap.addEventListener("click", () => {
+      setExpanded(section.classList.contains("is-collapsed"));
+    });
+
+    checkbox.addEventListener("change", (e) => {
+      const checked = e.target.checked;
+      grid.querySelectorAll(".platform-image-wrapper").forEach((chip) => {
+        chip.classList.toggle("platform-selected", checked);
+      });
+      updatePlatformSectionMeta(section);
+    });
+
+    clearBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      // Clear saved platforms catalog (not filter field values)
+      clearSavedPlatforms();
+    });
+
+    updatePlatformSectionMeta(section);
+    return { section, grid, checkbox };
+  };
+
+  if (splitByKind) {
+    createSection({
+      title: "Launchpads",
+      checkboxId: "platform-all-launchpads",
+      collapseId: "lp-collapse-icon",
+      gridId: "launchpads-grid",
+      values: visibleLaunchpads,
+      kind: "launchpad",
+      emptyText: "No launchpads on this wallet yet",
+    });
+    createSection({
+      title: "DEXs",
+      checkboxId: "platform-all-dex",
+      collapseId: "dx-collapse-icon",
+      gridId: "dex-grid",
+      values: visibleDexs,
+      kind: "dex",
+      emptyText: "No DEXs on this wallet yet",
+    });
+  } else {
+    createSection({
+      title: "Platforms",
+      checkboxId: "platform-all-platforms",
+      collapseId: "pf-collapse-icon",
+      gridId: "platforms-grid",
+      values: visibleAll,
+      kind: "platform",
+      emptyText: "No platforms yet — load trades first",
+    });
+  }
+
+  container.onclick = (e) => {
+    const chip = e.target.closest(".platform-image-wrapper");
+    if (!chip || !container.contains(chip)) return;
+    e.preventDefault();
+    chip.classList.toggle("platform-selected");
+    updatePlatformSectionMeta(chip.closest(".platform-section"));
+  };
+
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem("gmgnFilterValues")) || null;
+  } catch (_) {}
+  restorePlatformSelection({
+    ...(saved || {}),
+    ...previous,
+    selectedLaunchpads:
+      previous.selectedLaunchpads?.length || previous.platformAllLaunchpads
+        ? previous.selectedLaunchpads
+        : saved?.selectedLaunchpads,
+    selectedDexs:
+      previous.selectedDexs?.length || previous.platformAllDex
+        ? previous.selectedDexs
+        : saved?.selectedDexs,
+    selectedPlatforms:
+      previous.selectedPlatforms?.length || previous.platformAllPlatforms
+        ? previous.selectedPlatforms
+        : saved?.selectedPlatforms,
+    platformAllLaunchpads:
+      previous.platformAllLaunchpads || saved?.platformAllLaunchpads,
+    platformAllDex: previous.platformAllDex || saved?.platformAllDex,
+    platformAllPlatforms:
+      previous.platformAllPlatforms || saved?.platformAllPlatforms,
+  });
+
+  container
+    .querySelectorAll(".platform-section")
+    .forEach((section) => updatePlatformSectionMeta(section));
+};
+
+let platformsRefreshTimer = null;
+let lastPlatformSignature = "";
+/** Visible platforms only (count > 0) — excludes count values so badge bumps don't remount icons. */
+const getPlatformSignature = () => {
+  const { launchpads, dexs, all } = getTradedPlatforms();
+  const { launchpadCounts, dexCounts, allCounts } = getPlatformTokenCounts();
+  const visible = (values, counts) =>
+    values.filter((v) => (counts[v] || 0) > 0).join(",");
+  return CHAIN === "sol"
+    ? `lp:${visible(launchpads, launchpadCounts)}|dx:${visible(dexs, dexCounts)}`
+    : `all:${visible(all, allCounts)}`;
+};
+
+/** Update chip count badges in place (no DOM remount → no icon flicker). */
+const updatePlatformChipCounts = () => {
+  const container = document.getElementById("platforms-container");
+  if (!container) return;
+  const { launchpadCounts, dexCounts, allCounts } = getPlatformTokenCounts();
+  container.querySelectorAll(".platform-image-wrapper").forEach((chip) => {
+    const value = chip.dataset.platformValue;
+    const kind = chip.dataset.platformKind;
+    let count = 0;
+    if (kind === "launchpad") count = launchpadCounts[value] || 0;
+    else if (kind === "dex") count = dexCounts[value] || 0;
+    else count = allCounts[value] || 0;
+    const badge = chip.querySelector(".platform-chip-badge");
+    if (badge) badge.textContent = String(count);
+    chip.title = `${value} · ${count} token${count === 1 ? "" : "s"}`;
+  });
+};
+
+const schedulePlatformsRefresh = () => {
+  clearTimeout(platformsRefreshTimer);
+  platformsRefreshTimer = setTimeout(() => {
+    if (!document.getElementById("platforms-container")) return;
+    const sig = getPlatformSignature();
+    if (sig === lastPlatformSignature) {
+      // Same platforms — only bump counts, keep icons mounted
+      updatePlatformChipCounts();
+      return;
+    }
+    lastPlatformSignature = sig;
+    persistTradedPlatforms();
+    renderPlatformCheckboxes();
+  }, 400);
+};
 
 const excludeTokens = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"];
 
@@ -540,7 +1004,7 @@ const updateUIForTokens = async (
   if (firstBuyPoint) {
     targetTr.dataset.firstBuyDate = `${firstBuyAt.getMonth() + 1}/${firstBuyAt.getDate()}`;
   }
-  const launchpadPlatform = launchpadInfo?.launchpad?.launchpad_platform;
+  const launchpadPlatform = launchpadInfo?.launchpad?.launchpad;
   const migratedPlatform = isMigrated ? token.pool.exchange : null; // pump, ray_v4, meteora_amm, meteora_damm_v2
 
   const firstBuyMC = !IS_EVM
@@ -901,6 +1365,7 @@ const checkTableTokens = async (row) => {
         const launchpadInfo =
           await getMutilWindowTokenSecurityLaunchpad(tokenAddress);
         launchpadInfos.push(launchpadInfo);
+        schedulePlatformsRefresh();
 
         const MCCandles = await getMCapCandles(tokenAddress);
         const hMCCandles = await getOneHourMCapCandles(tokenAddress);
@@ -957,9 +1422,10 @@ function observeTable(table) {
 
 const showFilterModal = () => {
   if (window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)) {
+    lastPlatformSignature = getPlatformSignature();
+    renderPlatformCheckboxes();
     loadFilterValues();
     filterModal.style.display = "block";
-    // Load saved filter values when modal is opened
   }
 };
 
@@ -968,292 +1434,6 @@ const showFilterModal = () => {
  * Appends the modal to document.body and returns the modal element.
  */
 function drawFilterModal() {
-  // Render Platforms image-only UI (used by drawModal)
-  function renderPlatformCheckboxes() {
-    const container = document.getElementById("platforms-container");
-    if (!container) return;
-
-    container.innerHTML = "";
-    container.style.textAlign = "left";
-
-    const launchpads = platforms.filter((p) => p.kind === "launchpad");
-    const dexs = platforms.filter((p) => p.kind === "dex");
-
-    // Create image-only selectable item
-    const createSelectableImage = (id, value, kind, iconSrc, title) => {
-      const imgWrapper = document.createElement("div");
-      imgWrapper.className = "platform-image-wrapper";
-      imgWrapper.dataset.platformId = id;
-      imgWrapper.dataset.platformValue = value;
-      imgWrapper.dataset.platformKind = kind;
-      imgWrapper.style.display = "inline-block";
-      imgWrapper.style.cursor = "pointer";
-      imgWrapper.style.padding = "4px";
-      imgWrapper.style.borderRadius = "4px";
-      imgWrapper.style.transition = "all 0.2s";
-
-      const img = document.createElement("img");
-      img.src = iconSrc;
-      img.style.width = "14px";
-      img.style.height = "14px";
-      img.style.objectFit = "contain";
-      img.style.display = "block";
-      img.title = title || value;
-
-      imgWrapper.appendChild(img);
-      return imgWrapper;
-    };
-
-    // Create group header with checkbox and collapse icon
-    const createGroupHeader = (label, checkboxId, collapseId) => {
-      const header = document.createElement("div");
-      header.style.marginTop = "6px";
-      header.style.marginBottom = "6px";
-      header.style.display = "flex";
-      header.style.alignItems = "center";
-      header.style.justifyContent = "space-between";
-      header.style.width = "100%";
-
-      // Left side: checkbox and label
-      const leftGroup = document.createElement("div");
-      leftGroup.style.display = "flex";
-      leftGroup.style.alignItems = "center";
-      leftGroup.style.gap = "8px";
-
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.id = checkboxId;
-      checkbox.style.width = "16px";
-      checkbox.style.height = "16px";
-      checkbox.style.cursor = "pointer";
-
-      const labelSpan = document.createElement("span");
-      labelSpan.textContent = label;
-      labelSpan.style.fontSize = "12px";
-
-      leftGroup.appendChild(checkbox);
-      leftGroup.appendChild(labelSpan);
-
-      // Right side: collapse icon
-      const collapseIcon = document.createElement("span");
-      collapseIcon.id = collapseId;
-      collapseIcon.style.cursor = "pointer";
-      collapseIcon.style.fontSize = "12px";
-      collapseIcon.style.userSelect = "none";
-      collapseIcon.innerHTML = "►";
-      collapseIcon.dataset.collapsed = "true";
-
-      header.appendChild(leftGroup);
-      header.appendChild(collapseIcon);
-      return header;
-    };
-
-    // Launchpads group header
-    const lpHeader = createGroupHeader(
-      "All LaunchPads",
-      "platform-all-launchpads",
-      "lp-collapse-icon",
-    );
-    container.appendChild(lpHeader);
-
-    // Launchpads children grid
-    const lpGrid = document.createElement("div");
-    lpGrid.id = "launchpads-grid";
-    lpGrid.style.display = "flex";
-    lpGrid.style.flexWrap = "wrap";
-    lpGrid.style.gap = "8px";
-    lpGrid.style.marginLeft = "14px";
-    lpGrid.style.marginTop = "4px";
-    launchpads.forEach((lp) => {
-      const imgWrapper = createSelectableImage(
-        `platform-launchpad-${lp.value}`,
-        lp.value,
-        "launchpad",
-        lp.icon,
-        lp.label,
-      );
-      lpGrid.appendChild(imgWrapper);
-    });
-    container.appendChild(lpGrid);
-
-    // Add collapse/expand functionality for launchpads
-    const lpCollapseIcon = document.getElementById("lp-collapse-icon");
-    if (lpCollapseIcon) {
-      // Start with collapsed (hide grid)
-      lpCollapseIcon.dataset.collapsed = "true";
-      lpCollapseIcon.innerHTML = "►";
-      lpGrid.style.display = "none";
-
-      lpCollapseIcon.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const isCollapsed = lpCollapseIcon.dataset.collapsed === "true";
-        lpCollapseIcon.dataset.collapsed = !isCollapsed;
-        lpCollapseIcon.innerHTML = isCollapsed ? "▼" : "►";
-        lpGrid.style.display = isCollapsed ? "flex" : "none";
-      });
-    }
-
-    // DEX group header
-    const dxHeader = createGroupHeader(
-      "All Dexs",
-      "platform-all-dex",
-      "dx-collapse-icon",
-    );
-    container.appendChild(dxHeader);
-
-    // DEX children grid
-    const dxGrid = document.createElement("div");
-    dxGrid.id = "dex-grid";
-    dxGrid.style.display = "flex";
-    dxGrid.style.flexWrap = "wrap";
-    dxGrid.style.gap = "8px";
-    dxGrid.style.marginLeft = "14px";
-    dxGrid.style.marginTop = "4px";
-    dexs.forEach((dx) => {
-      const imgWrapper = createSelectableImage(
-        `platform-dex-${dx.value}`,
-        dx.value,
-        "dex",
-        dx.icon,
-        dx.label,
-      );
-      dxGrid.appendChild(imgWrapper);
-    });
-    container.appendChild(dxGrid);
-
-    // Add collapse/expand functionality for DEX
-    const dxCollapseIcon = document.getElementById("dx-collapse-icon");
-    if (dxCollapseIcon) {
-      // Start with collapsed (hide grid)
-      dxCollapseIcon.dataset.collapsed = "true";
-      dxCollapseIcon.innerHTML = "►";
-      dxGrid.style.display = "none";
-
-      dxCollapseIcon.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const isCollapsed = dxCollapseIcon.dataset.collapsed === "true";
-        dxCollapseIcon.dataset.collapsed = !isCollapsed;
-        dxCollapseIcon.innerHTML = isCollapsed ? "▼" : "►";
-        dxGrid.style.display = isCollapsed ? "flex" : "none";
-      });
-    }
-
-    // Event handler for "All LaunchPads" checkbox
-    const allLaunchpadsCheckbox = document.getElementById(
-      "platform-all-launchpads",
-    );
-    if (allLaunchpadsCheckbox) {
-      allLaunchpadsCheckbox.addEventListener("change", (e) => {
-        const checked = e.target.checked;
-        const launchpadWrappers = lpGrid.querySelectorAll(
-          ".platform-image-wrapper",
-        );
-        launchpadWrappers.forEach((wrapper) => {
-          if (checked) {
-            wrapper.classList.add("platform-selected");
-          } else {
-            wrapper.classList.remove("platform-selected");
-          }
-          // Sync with corresponding DEX if it exists
-          const platformValue = wrapper.dataset.platformValue;
-          const correspondingDexWrapper = dxGrid.querySelector(
-            `.platform-image-wrapper[data-platform-value="${platformValue}"]`,
-          );
-          if (correspondingDexWrapper) {
-            if (checked) {
-              correspondingDexWrapper.classList.add("platform-selected");
-            } else {
-              correspondingDexWrapper.classList.remove("platform-selected");
-            }
-          }
-        });
-      });
-    }
-
-    // Event handler for "All Dexs" checkbox
-    const allDexCheckbox = document.getElementById("platform-all-dex");
-    if (allDexCheckbox) {
-      allDexCheckbox.addEventListener("change", (e) => {
-        const checked = e.target.checked;
-        const dexWrappers = dxGrid.querySelectorAll(".platform-image-wrapper");
-        dexWrappers.forEach((wrapper) => {
-          if (checked) {
-            wrapper.classList.add("platform-selected");
-          } else {
-            wrapper.classList.remove("platform-selected");
-          }
-          // Sync with corresponding Launchpad if it exists
-          const platformValue = wrapper.dataset.platformValue;
-          const correspondingLpWrapper = lpGrid.querySelector(
-            `.platform-image-wrapper[data-platform-value="${platformValue}"]`,
-          );
-          if (correspondingLpWrapper) {
-            if (checked) {
-              correspondingLpWrapper.classList.add("platform-selected");
-            } else {
-              correspondingLpWrapper.classList.remove("platform-selected");
-            }
-          }
-        });
-      });
-    }
-
-    // Event delegation for click to toggle selection
-    container.addEventListener("click", (e) => {
-      const imgWrapper = e.target.closest(".platform-image-wrapper");
-      if (!imgWrapper) return;
-
-      const isSelected = imgWrapper.classList.contains("platform-selected");
-      const platformValue = imgWrapper.dataset.platformValue;
-      const platformKind = imgWrapper.dataset.platformKind;
-
-      // Toggle selection
-      if (isSelected) {
-        imgWrapper.classList.remove("platform-selected");
-      } else {
-        imgWrapper.classList.add("platform-selected");
-      }
-
-      // Sync with corresponding platform if it exists
-      const allWrappers = container.querySelectorAll(".platform-image-wrapper");
-      allWrappers.forEach((wrapper) => {
-        if (
-          wrapper.dataset.platformValue === platformValue &&
-          wrapper !== imgWrapper
-        ) {
-          if (isSelected) {
-            wrapper.classList.remove("platform-selected");
-          } else {
-            wrapper.classList.add("platform-selected");
-          }
-        }
-      });
-
-      // Update "All" checkbox states
-      if (platformKind === "launchpad") {
-        const launchpadWrappers = lpGrid.querySelectorAll(
-          ".platform-image-wrapper",
-        );
-        const allSelected = Array.from(launchpadWrappers).every((wrapper) =>
-          wrapper.classList.contains("platform-selected"),
-        );
-        if (allLaunchpadsCheckbox) {
-          allLaunchpadsCheckbox.checked = allSelected;
-        }
-      } else if (platformKind === "dex") {
-        const dexWrappers = dxGrid.querySelectorAll(".platform-image-wrapper");
-        const allSelected = Array.from(dexWrappers).every((wrapper) =>
-          wrapper.classList.contains("platform-selected"),
-        );
-        if (allDexCheckbox) {
-          allDexCheckbox.checked = allSelected;
-        }
-      }
-    });
-  }
-
   function addDoublePressHandler() {
     let lastKeyPressTime = 0; // To store the time of the last key press
     let lastCtrlCPressTime = 0; // For Ctrl+Double-C (copy ATH)
@@ -1321,95 +1501,75 @@ function drawFilterModal() {
     modalEl.id = "settings-modal";
     modalEl.innerHTML = `
         <div class="modal-content">
-          <button class="close-modal-btn" title="Close Modal">
-              &times;
+          <button class="close-modal-btn" title="Close Modal">&times;</button>
+          <div class="filter-modal-header">
+            <h2 class="filter-modal-title">Filter</h2>
+            <p class="filter-modal-subtitle">Refine trades by MC, buy size, age, and platform</p>
+          </div>
+          <div class="filter-fields">
+            <div class="filter-field">
+              <label class="filter-field-label" for="min-price">MC</label>
+              <div class="filter-field-inputs">
+                <input type="number" id="min-price" placeholder="Min">
+                <span class="filter-field-sep">–</span>
+                <input type="number" id="max-price" placeholder="Max">
+              </div>
+            </div>
+            <div class="filter-field">
+              <label class="filter-field-label" for="min-trigger-buy">Trigger Buy</label>
+              <div class="filter-field-inputs">
+                <input type="number" id="min-trigger-buy" placeholder="Min">
+                <span class="filter-field-sep">–</span>
+                <input type="number" id="max-trigger-buy" placeholder="Max">
+              </div>
+            </div>
+            <div class="filter-field">
+              <label class="filter-field-label" for="min-token-age">Token Age</label>
+              <div class="filter-field-inputs">
+                <input type="text" id="min-token-age" placeholder="Min">
+                <span class="filter-field-sep">–</span>
+                <input type="text" id="max-token-age" placeholder="Max">
+              </div>
+            </div>
+          </div>
+          <div id="platforms-container" class="platforms-panel"></div>
+          <div class="filter-btn-section">
+            <div class="action-btn-section">
+              <button class="action-btn" id="copy-ath-btn" title="Copy ATH">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12l2 2 4-4 6 6 4-4 2 2M3 6h18M3 18h18" />
+                </svg>
               </button>
-            <h2>Filter</h2>
-            <div class="input-group" style="margin-top: 5px;">
-                <div style="width: 75px;" >
-                    <label class="input-group-label">MC:</label>
-                </div>
-                <div style="display: flex; justify-content: start; align-items: center; gap: 5px; width: 100%;">
-                  <input type="number" id="min-price" placeholder="Min MC">
-                  <input type="number" id="max-price" placeholder="Max MC">
-                </div>
+              <button class="action-btn" id="copy-setting-btn" title="Copy Settings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </button>
             </div>
-            <div class="input-group">
-                <div style="width: 75px;" >
-                  <label class="input-group-label">Trigger Buy:</label>
-                </div>
-                <div style="display: flex; justify-content: start; align-items: center; gap: 5px; width: 100%;">
-                  <input type="number" id="min-trigger-buy" placeholder="Min Trigger Buy">
-                  <input type="number" id="max-trigger-buy" placeholder="Max Trigger Buy">
-                </div>
-            </div>
-            <div class="input-group">
-                <div style="width: 75px;" >
-                  <label class="input-group-label">Token Age:</label>
-                </div>
-                <div style="display: flex; justify-content: start; align-items: center; gap: 5px; width: 100%;">
-                  <input type="text" id="min-token-age" placeholder="Min Token Age">
-                  <input type="text" id="max-token-age" placeholder="Max Token Age">
-                </div>
-            </div>
-            <div class="input-group" style="justify-content: start;" >
-                <div style="width: 75px;" >
-                    <label class="input-group-label">Platforms:</label>
-                </div>
-                <div id="platforms-container" style="width: 100%;"></div>
-            </div>
-            <div class="input-group" style="justify-content: start;">
-                <div style="width: 75px;" >
-                    <label class="input-group-label">Dev Tokens:</label>
-                </div>
-                <div style="display: flex; justify-content: start; align-items: center; width: 100%;">
-                  <input type="checkbox" id="show-dev-tokens" style="width: 16px; height: 16px; margin-top: 2px; cursor: pointer;">
-                </div>
-            </div>
-            <div class="input-group" style="justify-content: start; margin-top: 5px;">
-                <div style="width: 75px;" >
-                    <label class="input-group-label">Display:</label>
-                </div>
-                <div style="display: flex; justify-content: start; align-items: center; width: 100%;">
-                  <input type="checkbox" id="show-only-filtered-trade" style="width: 16px; height: 16px; margin-top: 2px; cursor: pointer;" checked title="When unchecked, filtered-out rows stay visible with lower opacity">
-                  <label for="show-only-filtered-trade" style="margin-left: 6px; cursor: pointer; white-space: nowrap;">Show only filtered trade</label>
-                </div>
-            </div>
-            <div class="filter-btn-section">
-              <div style="display: flex; gap: 4px;" class="action-btn-section" >
-                <button class="action-btn" id="copy-ath-btn" title="Copy ATH">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 12l2 2 4-4 6 6 4-4 2 2M3 6h18M3 18h18" />
-                  </svg>
-                </button>
-                <button class="action-btn" id="copy-setting-btn" title="Copy Settings">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                  </svg>
-                </button>
-                <button class="action-btn" id="export-token-addresses-btn" title="Export Token Addresses (PNL > 100%)">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                </button>
-              </div>
-              <div style="display: flex; gap: 10px;">
-                <button class="action-btn" id="clear-btn" title="Clear Setting">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="23 4 23 10 17 10"></polyline>
-                    <polyline points="1 20 1 14 7 14"></polyline>
-                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-                  </svg>
-                </button>
-                <button id="filter-button" class="action-btn">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-                  </svg>
-                  Filter
-                </button>
-              </div>
+            <div class="filter-actions-right">
+              <button class="action-btn filter-toggle-btn" id="toggle-show-dev-tokens" title="Show Dev Tokens" data-active="false" aria-pressed="false">
+                <img src="https://statics.solscan.io/solscan-img/token_creator_icon.svg" alt="Dev Tokens" style="width: 16px; height: 16px; object-fit: contain;">
+              </button>
+              <button class="action-btn filter-toggle-btn toggle-active" id="toggle-show-only-filtered" title="Show only filtered trades" data-active="true" aria-pressed="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              <button class="action-btn" id="clear-btn" title="Clear filter values">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </button>
+              <button id="filter-button" class="action-btn filter-primary-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                Filter
+              </button>
             </div>
           </div>
         </div>
@@ -1421,6 +1581,7 @@ function drawFilterModal() {
   filterModal = renderFilterModal();
   document.body.appendChild(filterModal);
   makeDraggable(filterModal);
+  lastPlatformSignature = getPlatformSignature();
   renderPlatformCheckboxes();
 
   addDoublePressHandler();
@@ -1462,14 +1623,15 @@ function drawFilterModal() {
     });
   }
 
-  const exportTokenAddressesBtn = filterModal.querySelector(
-    "#export-token-addresses-btn",
-  );
-  if (exportTokenAddressesBtn) {
-    exportTokenAddressesBtn.addEventListener("click", () => {
-      exportHighPnlTokenAddresses();
+  const wireFilterToggle = (btn) => {
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.active !== "true";
+      setFilterToggleActive(btn, next);
     });
-  }
+  };
+  wireFilterToggle(filterModal.querySelector("#toggle-show-dev-tokens"));
+  wireFilterToggle(filterModal.querySelector("#toggle-show-only-filtered"));
 
   // Add event listener for the Enter key within the modal
   filterModal
@@ -1488,6 +1650,14 @@ function makeDraggable(element) {
   let offsetX, offsetY;
 
   element.addEventListener("mousedown", (e) => {
+    // Don't drag modal when interacting with controls / platform chips
+    if (
+      e.target.closest(
+        "button, input, select, textarea, a, .platform-image-wrapper, label",
+      )
+    ) {
+      return;
+    }
     isDragging = true;
     offsetX = e.clientX - element.offsetLeft;
     offsetY = e.clientY - element.offsetTop;
@@ -1509,11 +1679,26 @@ function makeDraggable(element) {
   }
 }
 
+const setFilterToggleActive = (btn, active) => {
+  if (!btn) return;
+  btn.dataset.active = active ? "true" : "false";
+  btn.setAttribute("aria-pressed", active ? "true" : "false");
+  btn.classList.toggle("toggle-active", !!active);
+};
+
+const isFilterToggleActive = (id, defaultValue = false) => {
+  const btn = document.getElementById(id);
+  if (!btn) return defaultValue;
+  return btn.dataset.active === "true";
+};
+
 const filterTrades = () => {
   console.log("filterTrades");
-  const showDevToken = document.getElementById("show-dev-tokens").checked;
-  const showOnlyFilteredTrade =
-    document.getElementById("show-only-filtered-trade")?.checked ?? true;
+  const showDevToken = isFilterToggleActive("toggle-show-dev-tokens");
+  const showOnlyFilteredTrade = isFilterToggleActive(
+    "toggle-show-only-filtered",
+    true,
+  );
   const minPrice = document.getElementById("min-price").value;
   const maxPrice = document.getElementById("max-price").value;
   const minTriggerBuy = document.getElementById("min-trigger-buy").value;
@@ -1523,6 +1708,8 @@ const filterTrades = () => {
     document.getElementById("platform-all-launchpads")?.checked || false;
   const platformAllDexChecked =
     document.getElementById("platform-all-dex")?.checked || false;
+  const platformAllPlatformsChecked =
+    document.getElementById("platform-all-platforms")?.checked || false;
   const selectedLaunchpads = Array.from(
     document.querySelectorAll(
       '#platforms-container .platform-image-wrapper[data-platform-kind="launchpad"].platform-selected',
@@ -1531,6 +1718,11 @@ const filterTrades = () => {
   const selectedDexs = Array.from(
     document.querySelectorAll(
       '#platforms-container .platform-image-wrapper[data-platform-kind="dex"].platform-selected',
+    ),
+  ).map((wrapper) => wrapper.dataset.platformValue);
+  const selectedPlatforms = Array.from(
+    document.querySelectorAll(
+      '#platforms-container .platform-image-wrapper[data-platform-kind="platform"].platform-selected',
     ),
   ).map((wrapper) => wrapper.dataset.platformValue);
   const minTokenAge = document.getElementById("min-token-age").value;
@@ -1566,7 +1758,7 @@ const filterTrades = () => {
       const launchpadInfo = launchpadInfos.find(
         (info) => info.address == tokenAddress,
       );
-      const launchpadPlatform = launchpadInfo?.launchpad?.launchpad_platform;
+      const launchpadPlatform = launchpadInfo?.launchpad?.launchpad;
 
       const isMigrated = token?.migrated_timestamp != 0 ? true : false;
       const tokenCreatedAt = new Date(token?.creation_timestamp * 1000);
@@ -1654,56 +1846,53 @@ const filterTrades = () => {
         return false;
       }
 
-      // Filter Platform via checkboxes
+      // Filter by selected platforms — match the platform of the first buy
+      // (launchpad if bought before migration, DEX/exchange if after)
       {
-        // If first buy date is before than migrated at, set as migrated
-        const isBoughtBeforeMigration = tokenMigratedAt
-          ? new Date(firstBuyPoint.timestamp * 1000) < tokenMigratedAt
-          : true;
-
-        const anySpecificSelected =
+        const selectedValues = [
+          ...selectedLaunchpads,
+          ...selectedDexs,
+          ...selectedPlatforms,
+        ];
+        const anyAllChecked =
           platformAllLaunchpadsChecked ||
           platformAllDexChecked ||
-          selectedLaunchpads.length > 0 ||
-          selectedDexs.length > 0;
+          platformAllPlatformsChecked;
+        const anySpecificSelected =
+          anyAllChecked || selectedValues.length > 0;
 
         if (anySpecificSelected) {
-          // Check if token passes either launchpad OR DEX criteria (OR condition)
-          let passesLaunchpad = false;
-          let passesDex = false;
+          const isBoughtBeforeMigration = tokenMigratedAt
+            ? new Date(firstBuyPoint.timestamp * 1000) < tokenMigratedAt
+            : true;
 
-          // Launchpads filter
-          if (platformAllLaunchpadsChecked || selectedLaunchpads.length > 0) {
-            // Only consider launchpad side (pre-migration)
-            if (isBoughtBeforeMigration) {
-              if (platformAllLaunchpadsChecked) {
-                // Must have some launchpad
-                passesLaunchpad = !!launchpadPlatform;
-              } else if (selectedLaunchpads.length > 0) {
-                passesLaunchpad =
-                  !!launchpadPlatform &&
-                  selectedLaunchpads.includes(launchpadPlatform);
-              }
-            }
-          }
+          // One effective platform per trade — don't OR launchpad + current pool
+          const effectivePlatform = isBoughtBeforeMigration
+            ? launchpadPlatform || token?.pool?.exchange || null
+            : token?.pool?.exchange || launchpadPlatform || null;
 
-          // DEX filter
-          if (platformAllDexChecked || selectedDexs.length > 0) {
-            // Only consider post-migration side
-            if (!isBoughtBeforeMigration) {
-              if (platformAllDexChecked) {
-                // Any dex is fine if migrated
-                passesDex = true;
-              } else if (selectedDexs.length > 0) {
-                const migratedPlatform = token.pool.exchange;
-                passesDex =
-                  !!migratedPlatform && selectedDexs.includes(migratedPlatform);
-              }
-            }
-          }
+          const passesSelected =
+            !!effectivePlatform &&
+            selectedValues.length > 0 &&
+            selectedValues.includes(effectivePlatform);
 
-          // Token must pass either launchpad OR DEX criteria
-          if (!passesLaunchpad && !passesDex) {
+          const passesAllLaunchpads =
+            platformAllLaunchpadsChecked &&
+            isBoughtBeforeMigration &&
+            !!launchpadPlatform;
+          const passesAllDex =
+            platformAllDexChecked &&
+            !isBoughtBeforeMigration &&
+            !!token?.pool?.exchange;
+          const passesAllPlatforms =
+            platformAllPlatformsChecked && !!effectivePlatform;
+
+          if (
+            !passesSelected &&
+            !passesAllLaunchpads &&
+            !passesAllDex &&
+            !passesAllPlatforms
+          ) {
             setFilteredOut(list);
             return false;
           }
@@ -1866,76 +2055,6 @@ const copyFilteredTokensWithHATH = async () => {
   }
 };
 
-const parseRowPnl = (list) => {
-  const sellTd = list.querySelector("td:nth-child(9)");
-  const link = list.querySelector("td:nth-child(1)>a");
-  if (!sellTd || !link) return null;
-
-  const tokenAddress = link.href.split("?")[0].split("/").pop();
-  const tokenNameEl = link.querySelector(
-    "div:nth-child(2) > div:nth-child(2) > div > div:nth-child(1) > div",
-  );
-  const tokenName = tokenNameEl?.textContent?.trim() || "";
-  let aPNL = null;
-  let hPNL = null;
-
-  if (
-    sellTd.textContent.includes("H PNL") ||
-    sellTd.textContent.includes("A PNL")
-  ) {
-    const paragraphs = sellTd.querySelectorAll("p");
-    for (const p of paragraphs) {
-      if (p.textContent.includes("H PNL")) {
-        const pnlMatch = p.textContent.match(/H PNL:\s*([\d.]+)%/);
-        if (pnlMatch?.[1]) hPNL = parseFloat(pnlMatch[1]);
-      } else if (p.textContent.includes("A PNL")) {
-        const pnlMatch = p.textContent.match(/A PNL:\s*([\d.]+)%/);
-        if (pnlMatch?.[1]) aPNL = parseFloat(pnlMatch[1]);
-      }
-    }
-  }
-
-  return { tokenAddress, tokenName, aPNL, hPNL };
-};
-
-const exportHighPnlTokenAddresses = () => {
-  const tokenList = getFilteredInRows();
-  const rows = [];
-  const tab = "\t";
-
-  for (const list of tokenList) {
-    const data = parseRowPnl(list);
-    if (!data) continue;
-    const { tokenAddress, tokenName, aPNL, hPNL } = data;
-    if ((aPNL !== null && aPNL > 100) || (hPNL !== null && hPNL > 100)) {
-      const pnlValues = [aPNL, hPNL].filter((v) => v !== null);
-      const maxPnl = Math.max(...pnlValues);
-      rows.push(`${tokenAddress}${tab}${tokenName}${tab}${maxPnl.toFixed(0)}%`);
-    }
-  }
-
-  if (rows.length === 0) {
-    console.log("No tokens with A PNL or H PNL over 100% found");
-    return;
-  }
-
-  const output = rows.join("\n");
-
-  navigator.clipboard
-    .writeText(output)
-    .then(() => {
-      const btn = document.getElementById("export-token-addresses-btn");
-      const originalHTML = btn.innerHTML;
-      btn.innerHTML = `<img src="${chrome.runtime.getURL("images/check.png")}" style="width: 16px; height: 16px;">`;
-      setTimeout(() => {
-        btn.innerHTML = originalHTML;
-      }, 2000);
-    })
-    .catch((err) => {
-      console.error("Failed to copy token addresses to clipboard:", err);
-    });
-};
-
 const copySettings = () => {
   // Get filter values
   const minPrice = document.getElementById("min-price").value;
@@ -1950,6 +2069,8 @@ const copySettings = () => {
     document.getElementById("platform-all-launchpads")?.checked || false;
   const platformAllDex =
     document.getElementById("platform-all-dex")?.checked || false;
+  const platformAllPlatforms =
+    document.getElementById("platform-all-platforms")?.checked || false;
 
   // Get invest values from settingJson
   const invest = settingJson?.invest || "1.5";
@@ -1960,10 +2081,14 @@ const copySettings = () => {
   let output = `Invest: ${invest} / ${tip} / ${fee}\n`;
 
   // Add platform info
-  if (platformAllLaunchpads) {
-    output += "All LaunchPads\n";
-  } else if (platformAllDex) {
-    output += "All DEX\n";
+  if (CHAIN === "sol") {
+    if (platformAllLaunchpads) {
+      output += "All LaunchPads\n";
+    } else if (platformAllDex) {
+      output += "All DEX\n";
+    }
+  } else if (platformAllPlatforms) {
+    output += "Platforms\n";
   }
 
   // Add "Follow Sell"
@@ -2131,6 +2256,8 @@ const saveFilterValues = () => {
       document.getElementById("platform-all-launchpads")?.checked || false,
     platformAllDex:
       document.getElementById("platform-all-dex")?.checked || false,
+    platformAllPlatforms:
+      document.getElementById("platform-all-platforms")?.checked || false,
     selectedLaunchpads: Array.from(
       document.querySelectorAll(
         '#platforms-container .platform-image-wrapper[data-platform-kind="launchpad"].platform-selected',
@@ -2141,9 +2268,16 @@ const saveFilterValues = () => {
         '#platforms-container .platform-image-wrapper[data-platform-kind="dex"].platform-selected',
       ),
     ).map((wrapper) => wrapper.dataset.platformValue),
-    showDevToken: document.getElementById("show-dev-tokens").checked,
-    showOnlyFilteredTrade:
-      document.getElementById("show-only-filtered-trade")?.checked ?? true,
+    selectedPlatforms: Array.from(
+      document.querySelectorAll(
+        '#platforms-container .platform-image-wrapper[data-platform-kind="platform"].platform-selected',
+      ),
+    ).map((wrapper) => wrapper.dataset.platformValue),
+    showDevToken: isFilterToggleActive("toggle-show-dev-tokens"),
+    showOnlyFilteredTrade: isFilterToggleActive(
+      "toggle-show-only-filtered",
+      true,
+    ),
   };
 
   localStorage.setItem("gmgnFilterValues", JSON.stringify(filterValues));
@@ -2190,67 +2324,22 @@ const loadFilterValues = () => {
       document.getElementById("max-token-age").value = savedValues?.maxTokenAge;
     }
 
-    if (savedValues.showDevToken)
-      document.getElementById("show-dev-tokens").checked =
-        savedValues.showDevToken;
+    if (savedValues.showDevToken !== undefined) {
+      setFilterToggleActive(
+        document.getElementById("toggle-show-dev-tokens"),
+        !!savedValues.showDevToken,
+      );
+    }
 
     if (savedValues.showOnlyFilteredTrade !== undefined) {
-      const showOnlyCb = document.getElementById("show-only-filtered-trade");
-      if (showOnlyCb) showOnlyCb.checked = savedValues.showOnlyFilteredTrade;
-    }
-
-    // Load "All" checkbox states
-    if (savedValues.platformAllLaunchpads !== undefined) {
-      const allLaunchpadsCheckbox = document.getElementById(
-        "platform-all-launchpads",
+      setFilterToggleActive(
+        document.getElementById("toggle-show-only-filtered"),
+        !!savedValues.showOnlyFilteredTrade,
       );
-      if (allLaunchpadsCheckbox)
-        allLaunchpadsCheckbox.checked = savedValues.platformAllLaunchpads;
     }
 
-    if (savedValues.platformAllDex !== undefined) {
-      const allDexCheckbox = document.getElementById("platform-all-dex");
-      if (allDexCheckbox) allDexCheckbox.checked = savedValues.platformAllDex;
-    }
-
-    // Load individual platform image selections
-    if (savedValues.selectedLaunchpads) {
-      savedValues.selectedLaunchpads.forEach((platform) => {
-        const wrapper = document.querySelector(
-          `.platform-image-wrapper[data-platform-id="platform-launchpad-${platform}"]`,
-        );
-        if (wrapper) {
-          wrapper.classList.add("platform-selected");
-        }
-
-        // Sync corresponding DEX wrapper if it exists
-        const correspondingDexWrapper = document.querySelector(
-          `.platform-image-wrapper[data-platform-id="platform-dex-${platform}"]`,
-        );
-        if (correspondingDexWrapper) {
-          correspondingDexWrapper.classList.add("platform-selected");
-        }
-      });
-    }
-
-    if (savedValues.selectedDexs) {
-      savedValues.selectedDexs.forEach((platform) => {
-        const wrapper = document.querySelector(
-          `.platform-image-wrapper[data-platform-id="platform-dex-${platform}"]`,
-        );
-        if (wrapper) {
-          wrapper.classList.add("platform-selected");
-        }
-
-        // Sync corresponding Launchpad wrapper if it exists
-        const correspondingLaunchpadWrapper = document.querySelector(
-          `.platform-image-wrapper[data-platform-id="platform-launchpad-${platform}"]`,
-        );
-        if (correspondingLaunchpadWrapper) {
-          correspondingLaunchpadWrapper.classList.add("platform-selected");
-        }
-      });
-    }
+    // Restore platform selections (SOL launchpad/DEX or single list)
+    restorePlatformSelection(savedValues);
   } catch (error) {
     console.error("Error loading filter values:", error);
   }
@@ -2265,23 +2354,24 @@ const clearFilterValues = () => {
   document.getElementById("min-token-age").value = "";
   document.getElementById("max-token-age").value = "";
 
-  // Clear all platform checkboxes
-  // const allLaunchpadsCheckbox = document.getElementById("platform-all-launchpads");
-  // if (allLaunchpadsCheckbox) allLaunchpadsCheckbox.checked = false;
+  // Clear platform selections (UI only — keep saved platforms catalog)
+  ["platform-all-launchpads", "platform-all-dex", "platform-all-platforms"].forEach(
+    (id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.checked = false;
+        el.indeterminate = false;
+      }
+    },
+  );
+  document
+    .querySelectorAll("#platforms-container .platform-image-wrapper")
+    .forEach((wrapper) => wrapper.classList.remove("platform-selected"));
+  document
+    .querySelectorAll("#platforms-container .platform-section")
+    .forEach((section) => updatePlatformSectionMeta(section));
 
-  // const allDexCheckbox = document.getElementById("platform-all-dex");
-  // if (allDexCheckbox) allDexCheckbox.checked = false;
-
-  // Clear individual platform checkboxes
-  // document.querySelectorAll('#platforms-container input[name="platform-launchpad"]').forEach(checkbox => {
-  //   checkbox.checked = false;
-  // });
-
-  // document.querySelectorAll('#platforms-container input[name="platform-dex"]').forEach(checkbox => {
-  //   checkbox.checked = false;
-  // });
-
-  // Clear localStorage
+  // Clear filter localStorage only (not saved platforms list)
   localStorage.removeItem("gmgnFilterValues");
 };
 
