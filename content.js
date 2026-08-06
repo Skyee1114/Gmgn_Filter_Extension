@@ -18,6 +18,7 @@ const CHAIN_CONFIG = {
     buyAmountDecimals: 2,
     priceSymbol: null,
     defaultNativePrice: 0,
+    nativeQuoteSymbols: ["SOL", "WSOL"],
   },
   bsc: {
     isEvm: true,
@@ -26,6 +27,7 @@ const CHAIN_CONFIG = {
     buyAmountDecimals: 2,
     priceSymbol: "BNBUSDT",
     defaultNativePrice: 1100,
+    nativeQuoteSymbols: ["BNB", "WBNB"],
   },
   robinhood: {
     isEvm: true,
@@ -34,6 +36,7 @@ const CHAIN_CONFIG = {
     buyAmountDecimals: 3,
     priceSymbol: "ETHUSDT",
     defaultNativePrice: 3500,
+    nativeQuoteSymbols: ["ETH", "WETH"],
   },
 };
 const chainConfig = CHAIN_CONFIG[CHAIN] || CHAIN_CONFIG.sol;
@@ -92,6 +95,33 @@ const getNativeTokenPrice = async () => {
   );
   const data = await response.json();
   return data.price;
+};
+
+/** First-buy size in native units (SOL / BNB / ETH). */
+const getFirstBuyAmountNative = (firstBuyPoint, token) => {
+  if (!firstBuyPoint) return 0;
+
+  if (!IS_EVM) {
+    const gasUsd = parseFloat(firstBuyPoint.gas_usd);
+    const gasNative = parseFloat(firstBuyPoint.gas_native);
+    if (!gasUsd || !gasNative) return 0;
+    return firstBuyPoint.cost_usd / (gasUsd / gasNative);
+  }
+
+  const quoteSymbol = (token?.pool?.quote_symbol || "").toUpperCase();
+  const nativeQuotes = chainConfig.nativeQuoteSymbols || [];
+  // ETH/BNB pools: quote_amount is already native
+  if (nativeQuotes.includes(quoteSymbol)) {
+    return parseFloat(firstBuyPoint.quote_amount) || 0;
+  }
+
+  // USD-denominated quotes (USD1, VIRTUAL, USDC, …): convert USD → native
+  const usd =
+    parseFloat(firstBuyPoint.cost_usd) ||
+    parseFloat(firstBuyPoint.amount_usd) ||
+    parseFloat(firstBuyPoint.quote_amount) ||
+    0;
+  return NATIVE_PRICE ? usd / NATIVE_PRICE : 0;
 };
 
 const locale_data = JSON.parse(localStorage.getItem("locale_data"));
@@ -520,16 +550,7 @@ const updateUIForTokens = async (
     : firstBuyPoint
       ? (firstBuyPoint?.price_usd * token?.circulating_supply) / 1000
       : null;
-  const firstBuyAmount = !IS_EVM
-    ? firstBuyPoint
-      ? firstBuyPoint?.cost_usd /
-        (firstBuyPoint?.gas_usd / firstBuyPoint?.gas_native)
-      : 0
-    : firstBuyPoint
-      ? token?.pool?.quote_symbol === "USD1"
-        ? firstBuyPoint?.quote_amount / NATIVE_PRICE
-        : firstBuyPoint?.quote_amount
-      : 0;
+  const firstBuyAmount = getFirstBuyAmountNative(firstBuyPoint, token);
 
   const boughtTd = targetTr.querySelector("td:nth-child(8)");
   if (boughtTd) {
@@ -1576,16 +1597,7 @@ const filterTrades = () => {
         (a, b) => a.timestamp - b.timestamp,
       )[0];
 
-      const firstBuyAmountFilter = !IS_EVM
-        ? firstBuyPoint
-          ? firstBuyPoint?.cost_usd /
-            (firstBuyPoint?.gas_usd / firstBuyPoint?.gas_native)
-          : 0
-        : firstBuyPoint
-          ? token?.pool?.quote_symbol === "USD1"
-            ? firstBuyPoint?.quote_amount / NATIVE_PRICE
-            : firstBuyPoint?.quote_amount
-          : 0;
+      const firstBuyAmountFilter = getFirstBuyAmountNative(firstBuyPoint, token);
 
       const tradedTimestamp = firstBuyPoint?.timestamp;
       if (!tradedTimestamp) {
