@@ -254,17 +254,11 @@ const parseSettingString = (settingString) => {
     } else if (line.startsWith("Max Trigger:")) {
       const match = line.match(/Max Trigger:\s*([\d.]+)/i);
       if (match) result.max_trigger = parseFloat(match[1]);
-    } else if (
-      line.startsWith("Min Age:") ||
-      line.startsWith("Min Token Age:")
-    ) {
-      const match = line.match(/Min (?:Token )?Age:\s*(.+)/i);
+    } else if (/^Min(?:\s+Token)?\s+Age:/i.test(line)) {
+      const match = line.match(/^Min(?:\s+Token)?\s+Age:\s*(.+)/i);
       if (match) result.min_age = match[1].trim();
-    } else if (
-      line.startsWith("Max Age:") ||
-      line.startsWith("Max Token Age:")
-    ) {
-      const match = line.match(/Max (?:Token )?Age:\s*(.+)/i);
+    } else if (/^Max(?:\s+Token)?\s+Age:/i.test(line)) {
+      const match = line.match(/^Max(?:\s+Token)?\s+Age:\s*(.+)/i);
       if (match) result.max_age = match[1].trim();
     }
   }
