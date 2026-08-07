@@ -1470,6 +1470,7 @@ function drawFilterModal() {
     let lastKeyPressTime = 0; // Double-B (toggle filter modal)
     let lastFKeyPressTime = 0; // Double-F (apply loaded filters)
     let lastCKeyPressTime = 0; // Double-C (copy ATH)
+    let lastRKeyPressTime = 0; // Double-R (clear + filter)
     const doublePressDelay = 300; // Time in milliseconds to consider it a double press
 
     document.addEventListener("keydown", function (event) {
@@ -1528,6 +1529,21 @@ function drawFilterModal() {
         }
         lastCKeyPressTime = currentTime;
       }
+
+      // Double-R: clear filters then apply (reset all trades visible)
+      if ((event.key === "r" || event.key === "R") && !event.ctrlKey && !event.metaKey) {
+        const currentTime = new Date().getTime();
+        if (currentTime - lastRKeyPressTime <= doublePressDelay) {
+          if (
+            window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)
+          ) {
+            event.preventDefault();
+            clearFilterValues();
+            filterTrades();
+          }
+        }
+        lastRKeyPressTime = currentTime;
+      }
     });
   }
 
@@ -1567,6 +1583,7 @@ function drawFilterModal() {
                 <span class="filter-hotkey-tooltip" role="tooltip">
                   <span class="filter-hotkey-row"><kbd>B</kbd><kbd>B</kbd><span>Open / close filter</span></span>
                   <span class="filter-hotkey-row"><kbd>F</kbd><kbd>F</kbd><span>Apply saved filters</span></span>
+                  <span class="filter-hotkey-row"><kbd>R</kbd><kbd>R</kbd><span>Clear filters &amp; apply</span></span>
                   <span class="filter-hotkey-row"><kbd>C</kbd><kbd>C</kbd><span>Copy ATH</span></span>
                   <span class="filter-hotkey-row"><kbd>Enter</kbd><span>Apply filter (in modal)</span></span>
                 </span>
