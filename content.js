@@ -10,6 +10,22 @@ const getChainFromUrl = () => {
 };
 const CHAIN = getChainFromUrl();
 
+const SAVED_TARGET_ADDRESS_KEY = "gmgnSavedTargetAddress";
+const saveTargetAddress = (address) => {
+  const value = String(address || "").trim();
+  if (!value) return;
+  localStorage.setItem(SAVED_TARGET_ADDRESS_KEY, value);
+};
+const loadSavedTargetAddress = () =>
+  (localStorage.getItem(SAVED_TARGET_ADDRESS_KEY) || "").trim();
+const getMakerFromUrl = () => {
+  try {
+    return (new URLSearchParams(window.location.search).get("maker") || "").trim();
+  } catch (_) {
+    return "";
+  }
+};
+
 const CHAIN_CONFIG = {
   sol: {
     isEvm: false,
@@ -1367,10 +1383,16 @@ const updateUIForTokens = async (
   // Update Hyper Link with maker address
   if (!link.href.includes("maker=")) {
     if (link.href.includes("?")) {
-      link.href += `&maker=${makerAddress} `;
+      link.href += `&maker=${makerAddress}`;
     } else {
-      link.href += `?maker=${makerAddress} `;
+      link.href += `?maker=${makerAddress}`;
     }
+  }
+  if (!link.dataset.gmgnTargetSaver) {
+    link.dataset.gmgnTargetSaver = "1";
+    link.addEventListener("click", () => {
+      saveTargetAddress(makerAddress);
+    });
   }
 };
 
@@ -1381,7 +1403,17 @@ const checkTableTokens = async (row) => {
       const aTag = firstCell.querySelector("a");
       if (aTag) {
         const curHref = aTag.href;
-        aTag.href = curHref + "?maker=" + makerAddress;
+        aTag.href = curHref.includes("maker=")
+          ? curHref
+          : curHref.includes("?")
+            ? `${curHref}&maker=${makerAddress}`
+            : `${curHref}?maker=${makerAddress}`;
+        if (!aTag.dataset.gmgnTargetSaver) {
+          aTag.dataset.gmgnTargetSaver = "1";
+          aTag.addEventListener("click", () => {
+            saveTargetAddress(makerAddress);
+          });
+        }
 
         const tokenAddress = curHref.split("/").pop().split("?")[0];
 
@@ -1585,6 +1617,7 @@ function drawFilterModal() {
                   <span class="filter-hotkey-row"><kbd>F</kbd><kbd>F</kbd><span>Apply saved filters</span></span>
                   <span class="filter-hotkey-row"><kbd>R</kbd><kbd>R</kbd><span>Clear filters &amp; apply</span></span>
                   <span class="filter-hotkey-row"><kbd>C</kbd><kbd>C</kbd><span>Copy ATH</span></span>
+                  <span class="filter-hotkey-row"><kbd>G</kbd><kbd>G</kbd><span>Token page: filter by target</span></span>
                   <span class="filter-hotkey-row"><kbd>Enter</kbd><span>Apply filter (in modal)</span></span>
                 </span>
               </span>
@@ -2287,10 +2320,171 @@ const addOpenButton = () => {
 };
 
 // ---------------------------------------------------------
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const waitForEl = (selector, timeout = 5000, root = document) =>
+  new Promise((resolve, reject) => {
+    const start = Date.now();
+    const tick = () => {
+      const el = root.querySelector(selector);
+      if (el) return resolve(el);
+      if (Date.now() - start >= timeout) {
+        return reject(new Error(`Timeout waiting for ${selector}`));
+      }
+      requestAnimationFrame(tick);
+    };
+    tick();
+  });
+
+const setNativeInputValue = (input, value) => {
+  if (!input) return;
+  const proto = window.HTMLInputElement.prototype;
+  const descriptor = Object.getOwnPropertyDescriptor(proto, "value");
+  if (descriptor?.set) {
+    descriptor.set.call(input, value);
+  } else {
+    input.value = value;
+  }
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+};
+
+const findTokenTradesTab = () =>
+  document.querySelector('[role="tab"][id$="-tab-activity"]') ||
+  [...document.querySelectorAll('[role="tab"]')].find((tab) =>
+    /\bTrades\b/i.test(tab.textContent || ""),
+  );
+
+const findOtherTokenTab = () =>
+  document.querySelector('[role="tab"][id$="-tab-holding"]') ||
+  document.querySelector('[role="tab"][id$="-tab-holders"]') ||
+  [...document.querySelectorAll('[role="tab"]')].find((tab) => {
+    const id = tab.id || "";
+    return id && !/-tab-activity$/i.test(id);
+  });
+
+const clickTokenTab = (tab) => {
+  if (!tab) return false;
+  const target = tab.matches?.('[role="tab"]')
+    ? tab
+    : tab.querySelector?.('[role="tab"]') || tab;
+  // Full pointer sequence — GMGN tabs often ignore bare .click() when already active
+  ["pointerdown", "mousedown", "pointerup", "mouseup", "click"].forEach(
+    (type) => {
+      target.dispatchEvent(
+        new MouseEvent(type, { bubbles: true, cancelable: true, view: window }),
+      );
+    },
+  );
+  return true;
+};
+
+/** Token page: Trades → All → maker filter → paste saved target → Trades again */
+const filterTokenPageBySavedTarget = async () => {
+  const target =
+    loadSavedTargetAddress() || getMakerFromUrl() || "";
+  if (!target) {
+    console.warn("No saved target address for token maker filter");
+    return;
+  }
+
+  clickTokenTab(findTokenTradesTab());
+  await sleep(350);
+
+  try {
+    const allTag = await waitForEl('[data-testid="filter-tag-All"]', 4000);
+    allTag.click();
+  } catch (_) {}
+  await sleep(250);
+
+  try {
+    const filterBtn = await waitForEl(
+      '[data-testid="activity-header-maker-filter"]',
+      4000,
+    );
+    const trigger =
+      filterBtn.closest('button[aria-haspopup="dialog"]') || filterBtn;
+    trigger.click();
+  } catch (_) {
+    console.warn("Maker filter button not found");
+    return;
+  }
+  await sleep(400);
+
+  let input = null;
+  try {
+    input = await waitForEl(
+      'input.pi-input[data-sentry-source-file="FilterWallet.tsx"]',
+      2500,
+    );
+  } catch (_) {
+    input =
+      document.querySelector('[role="dialog"] input.pi-input') ||
+      document.querySelector(".pi-input-inside-wrap input.pi-input");
+  }
+  if (input) {
+    input.focus();
+    setNativeInputValue(input, target);
+    await sleep(200);
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Enter",
+        code: "Enter",
+        keyCode: 13,
+        which: 13,
+        bubbles: true,
+      }),
+    );
+    input.blur();
+  } else {
+    console.warn("Maker filter input not found");
+  }
+
+  // Close filter popover, then force Trades re-select (switch away → back)
+  await sleep(200);
+  document.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+  );
+  await sleep(200);
+
+  const otherTab = findOtherTokenTab();
+  if (otherTab) {
+    clickTokenTab(otherTab);
+    await sleep(300);
+  }
+  clickTokenTab(findTokenTradesTab());
+};
+
+const initTokenPageHotkeys = () => {
+  let lastGKeyPressTime = 0;
+  const doublePressDelay = 300;
+
+  document.addEventListener("keydown", (event) => {
+    if (event.target.closest("input, textarea, select, [contenteditable]")) {
+      return;
+    }
+    if (
+      (event.key !== "g" && event.key !== "G") ||
+      event.ctrlKey ||
+      event.metaKey
+    ) {
+      return;
+    }
+
+    const currentTime = Date.now();
+    if (currentTime - lastGKeyPressTime <= doublePressDelay) {
+      event.preventDefault();
+      filterTokenPageBySavedTarget();
+    }
+    lastGKeyPressTime = currentTime;
+  });
+};
+
 const main = async () => {
   if (window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/address`)) {
     drawFilterModal();
     addOpenButton();
+    saveTargetAddress(makerAddress);
 
     // Get necessary data
     devTokens = await getDevTokens(makerAddress);
@@ -2321,7 +2515,9 @@ const main = async () => {
   } else if (
     window.location.href.startsWith(`https://gmgn.ai/${CHAIN}/token`)
   ) {
-    console.log("--------------- Token page detected."); // Log when the token page is detected
+    const makerFromUrl = getMakerFromUrl();
+    if (makerFromUrl) saveTargetAddress(makerFromUrl);
+    initTokenPageHotkeys();
   }
 
   console.log("--------------- Main function executed."); // Log when the main function is executed
