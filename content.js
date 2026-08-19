@@ -174,6 +174,67 @@ const getPlatformIcon = (value) => {
   return `https://gmgn.ai/static/img/launchpad/dark/${slug}.png`;
 };
 
+const buildGmgnQueryParams = (extra = "") => {
+  const base = `device_id=${gmgnCrendentials.deviceId}&fp_did=${gmgnCrendentials.fpDid}&client_id=${gmgnCrendentials.clientId}&from_app=gmgn&app_ver=${gmgnCrendentials.appVer}&tz_name=${encodeURIComponent(gmgnCrendentials.tzName)}&tz_offset=${gmgnCrendentials.tzOffset}&app_lang=${gmgnCrendentials.appLang}&os=web`;
+  return extra ? `${base}&${extra}` : base;
+};
+
+/** BSC migrated_pool_exchange / tpool.exchange are contract addresses — not platform names. */
+const isContractAddress = (value) =>
+  /^0x[a-fA-F0-9]{40}$/.test(String(value || "").trim());
+
+const getBscPlatformName = (token) => {
+  const platform = token?.launchpad_platform || token?.launchpad || null;
+  return platform && !isContractAddress(platform) ? platform : null;
+};
+
+/** Map BSC multi_token_full_info response to the shape used elsewhere. */
+const normalizeBscTokenInfo = (raw) => {
+  if (!raw) return raw;
+  const launchpadPlatform = getBscPlatformName(raw);
+  return {
+    ...raw,
+    address: raw.address?.toLowerCase?.() || raw.address,
+    circulating_supply: raw.circulating_supply ?? raw.total_supply,
+    launchpad_platform: launchpadPlatform,
+    pool: {
+      ...(raw.tpool || {}),
+      exchange: launchpadPlatform,
+    },
+  };
+};
+
+const getLaunchpadPlatform = (token, launchpadInfo) => {
+  if (CHAIN === "bsc") {
+    return (
+      getBscPlatformName(token) ||
+      launchpadInfo?.launchpad?.launchpad ||
+      null
+    );
+  }
+  return launchpadInfo?.launchpad?.launchpad || null;
+};
+
+const getEffectiveTokenPlatform = (token, launchpadInfo, isBoughtBeforeMigration) => {
+  const launchpadPlatform = getLaunchpadPlatform(token, launchpadInfo);
+  if (CHAIN === "bsc") {
+    return launchpadPlatform;
+  }
+  if (isBoughtBeforeMigration) {
+    return launchpadPlatform || token?.pool?.exchange || null;
+  }
+  return token?.pool?.exchange || launchpadPlatform || null;
+};
+
+const launchpadInfoFromBscToken = (token) => {
+  const platform = getLaunchpadPlatform(token, null);
+  if (!platform) return { address: token?.address };
+  return {
+    address: token?.address,
+    launchpad: { launchpad: platform },
+  };
+};
+
 /** Platforms seen on this address's traded tokens (merged with localStorage). */
 const getPlatformsStorageKey = () =>
   `gmgnTradedPlatforms_${CHAIN}_${(makerAddress || "").toLowerCase()}`;
@@ -181,10 +242,15 @@ const getPlatformsStorageKey = () =>
 const loadSavedPlatforms = () => {
   try {
     const raw = JSON.parse(localStorage.getItem(getPlatformsStorageKey()) || "{}");
-    return {
-      launchpads: Array.isArray(raw.launchpads) ? raw.launchpads : [],
-      dexs: Array.isArray(raw.dexs) ? raw.dexs : [],
-    };
+    const launchpads = Array.isArray(raw.launchpads) ? raw.launchpads : [];
+    const dexs = Array.isArray(raw.dexs) ? raw.dexs : [];
+    if (CHAIN === "bsc") {
+      return {
+        launchpads: launchpads.filter((v) => v && !isContractAddress(v)),
+        dexs: dexs.filter((v) => v && !isContractAddress(v)),
+      };
+    }
+    return { launchpads, dexs };
   } catch (_) {
     return { launchpads: [], dexs: [] };
   }
@@ -194,15 +260,22 @@ const collectLivePlatforms = () => {
   const launchpads = new Set();
   const dexs = new Set();
 
-  launchpadInfos.forEach((info) => {
-    const lp = info?.launchpad?.launchpad;
-    if (lp) launchpads.add(lp);
-  });
+  if (CHAIN === "bsc") {
+    tradedTokens.forEach((token) => {
+      const platform = getBscPlatformName(token);
+      if (platform) launchpads.add(platform);
+    });
+  } else {
+    launchpadInfos.forEach((info) => {
+      const lp = info?.launchpad?.launchpad;
+      if (lp) launchpads.add(lp);
+    });
 
-  tradedTokens.forEach((token) => {
-    const exchange = token?.pool?.exchange;
-    if (exchange) dexs.add(exchange);
-  });
+    tradedTokens.forEach((token) => {
+      const exchange = token?.pool?.exchange;
+      if (exchange) dexs.add(exchange);
+    });
+  }
 
   return {
     launchpads: [...launchpads],
@@ -222,18 +295,29 @@ const getPlatformTokenCounts = () => {
     allSets[key].add(addr);
   };
 
-  launchpadInfos.forEach((info) => {
-    const lp = info?.launchpad?.launchpad;
-    const addr = info?.address;
-    if (lp) {
-      launchpadCounts[lp] = (launchpadCounts[lp] || 0) + 1;
-      bumpAll(lp, addr);
-    }
-  });
+  if (CHAIN !== "bsc") {
+    launchpadInfos.forEach((info) => {
+      const lp = info?.launchpad?.launchpad;
+      const addr = info?.address;
+      if (lp) {
+        launchpadCounts[lp] = (launchpadCounts[lp] || 0) + 1;
+        bumpAll(lp, addr);
+      }
+    });
+  }
 
   tradedTokens.forEach((token) => {
-    const exchange = token?.pool?.exchange;
     const addr = token?.address;
+    if (CHAIN === "bsc") {
+      const platform = getBscPlatformName(token);
+      if (platform) {
+        launchpadCounts[platform] = (launchpadCounts[platform] || 0) + 1;
+        bumpAll(platform, addr);
+      }
+      return;
+    }
+
+    const exchange = token?.pool?.exchange;
     if (exchange) {
       dexCounts[exchange] = (dexCounts[exchange] || 0) + 1;
       bumpAll(exchange, addr);
@@ -251,12 +335,16 @@ const getPlatformTokenCounts = () => {
 const getTradedPlatforms = () => {
   const saved = loadSavedPlatforms();
   const live = collectLivePlatforms();
+  const stripContractAddresses = (values) =>
+    CHAIN === "bsc"
+      ? values.filter((v) => v && !isContractAddress(v))
+      : values;
   const launchpads = [
-    ...new Set([...saved.launchpads, ...live.launchpads]),
+    ...new Set(stripContractAddresses([...saved.launchpads, ...live.launchpads])),
   ].sort((a, b) => a.localeCompare(b));
-  const dexs = [...new Set([...saved.dexs, ...live.dexs])].sort((a, b) =>
-    a.localeCompare(b),
-  );
+  const dexs = [
+    ...new Set(stripContractAddresses([...saved.dexs, ...live.dexs])),
+  ].sort((a, b) => a.localeCompare(b));
 
   return {
     launchpads,
@@ -943,21 +1031,36 @@ const getOneHourMCapCandles = async (tokenAddress) => {
 };
 
 const getMutilWindowTokenInfo = async (tokenAddress) => {
-  // URL : https://gmgn.ai/api/v1/mutil_window_token_info
-  // Method : Post
-  // Body : {
-  //   "addresses": [tokenAddress, tokenAddress]
-  // }
+  const address = IS_EVM ? tokenAddress.toLowerCase() : tokenAddress;
 
-  const apiUrl = `https://gmgn.ai/api/v1/mutil_window_token_info?device_id=${gmgnCrendentials.deviceId}&client_id=${gmgnCrendentials.clientId}&from_app=gmgn&app_ver=${gmgnCrendentials.appVer}&tz_name=${gmgnCrendentials.tzName}&tz_offset=${gmgnCrendentials.tzOffset}&app_lang=${gmgnCrendentials.appLang}&fp_did=${gmgnCrendentials.fpDid}&os=web`;
+  if (CHAIN === "bsc") {
+    const apiUrl = `https://gmgn.ai/mrwapi/v1/multi_token_full_info?${buildGmgnQueryParams("worker=0")}`;
+    const response = await fetch(apiUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "https://gmgn.ai",
+      },
+      credentials: "include",
+      body: JSON.stringify({
+        chain: "bsc",
+        addresses: [address],
+      }),
+    });
+    const data = await response.json();
+    return normalizeBscTokenInfo(data?.data?.[0]);
+  }
+
+  const apiUrl = `https://gmgn.ai/api/v1/mutil_window_token_info?${buildGmgnQueryParams()}`;
   const response = await fetch(apiUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Access-Control-Allow-Origin": "https://gmgn.ai",
     },
+    credentials: "include",
     body: JSON.stringify({
-      addresses: [tokenAddress],
+      addresses: [address],
       chain: CHAIN,
     }),
   });
@@ -1053,8 +1156,8 @@ const updateUIForTokens = async (
   if (firstBuyPoint) {
     targetTr.dataset.firstBuyDate = `${firstBuyAt.getMonth() + 1}/${firstBuyAt.getDate()}`;
   }
-  const launchpadPlatform = launchpadInfo?.launchpad?.launchpad;
-  const migratedPlatform = isMigrated ? token.pool.exchange : null; // pump, ray_v4, meteora_amm, meteora_damm_v2
+  const launchpadPlatform = getLaunchpadPlatform(token, launchpadInfo);
+  const migratedPlatform = isMigrated ? token.pool?.exchange : null;
 
   const firstBuyMC = !IS_EVM
     ? firstBuyPoint
@@ -1427,7 +1530,9 @@ const checkTableTokens = async (row) => {
         walletActivities.push(...activities);
 
         const launchpadInfo =
-          await getMutilWindowTokenSecurityLaunchpad(tokenAddress);
+          CHAIN === "bsc"
+            ? launchpadInfoFromBscToken(tokenInfo)
+            : await getMutilWindowTokenSecurityLaunchpad(tokenAddress);
         launchpadInfos.push(launchpadInfo);
         schedulePlatformsRefresh();
 
@@ -1701,6 +1806,7 @@ function drawFilterModal() {
   makeDraggable(filterModal);
   lastPlatformSignature = getPlatformSignature();
   renderPlatformCheckboxes();
+  persistTradedPlatforms();
 
   addDoublePressHandler();
   renderLogoIcon();
@@ -1876,7 +1982,7 @@ const filterTrades = () => {
       const launchpadInfo = launchpadInfos.find(
         (info) => info.address == tokenAddress,
       );
-      const launchpadPlatform = launchpadInfo?.launchpad?.launchpad;
+      const launchpadPlatform = getLaunchpadPlatform(token, launchpadInfo);
 
       const isMigrated = token?.migrated_timestamp != 0 ? true : false;
       const tokenCreatedAt = new Date(token?.creation_timestamp * 1000);
@@ -1985,9 +2091,11 @@ const filterTrades = () => {
             : true;
 
           // One effective platform per trade — don't OR launchpad + current pool
-          const effectivePlatform = isBoughtBeforeMigration
-            ? launchpadPlatform || token?.pool?.exchange || null
-            : token?.pool?.exchange || launchpadPlatform || null;
+          const effectivePlatform = getEffectiveTokenPlatform(
+            token,
+            launchpadInfo,
+            isBoughtBeforeMigration,
+          );
 
           const passesSelected =
             !!effectivePlatform &&
@@ -2032,6 +2140,22 @@ const getFilteredInRows = () => {
   );
 };
 
+const getTokenNameFromRow = (list, link, tokenAddress) => {
+  const nameEl =
+    link?.querySelector(
+      "div:nth-child(2) > div:nth-child(2) > div > div:nth-child(1) > div",
+    ) ||
+    link?.querySelector("[class*='token']") ||
+    list?.querySelector("td:nth-child(1) a");
+  const fromDom = (nameEl?.textContent || "").trim().split(/\s+/)[0];
+  if (fromDom) return fromDom;
+
+  const token = tradedTokens.find(
+    (t) => String(t?.address || "").toLowerCase() === String(tokenAddress || "").toLowerCase(),
+  );
+  return token?.symbol || token?.name || tokenAddress?.slice(0, 6) || "";
+};
+
 const copyFilteredTokensWithHATH = async () => {
   const tokenList = getFilteredInRows();
   const filteredTokens = [];
@@ -2041,7 +2165,9 @@ const copyFilteredTokensWithHATH = async () => {
       .slice(0, 5) // Limit to maximum 10 tokens
       .map(async (list) => {
         // Check if token has H-ATH data by looking for "H PNL" text in the sell   column (9th column)
-        const sellTd = list.querySelector("td:nth-child(9)");
+        const sellTd =
+          list.querySelector("td:nth-child(9)") ||
+          list.querySelector(".sell-pnl-layout")?.closest("td");
         const link = list.querySelector("td:nth-child(1)>a");
         if (!sellTd || !link) return;
         const tokenAddress = link.href.split("?")[0].split("/").pop();
@@ -2053,10 +2179,7 @@ const copyFilteredTokensWithHATH = async () => {
         let aDuration = "";
         let hDuration = "";
 
-        // Extract token name from link or tradedTokens
-        const tokenName = link.querySelector(
-          "div:nth-child(2) > div:nth-child(2) > div > div:nth-child(1) > div",
-        ).textContent;
+        const tokenName = getTokenNameFromRow(list, link, tokenAddress);
 
         // Use data already in Sell TD (A PNL / H PNL lines) — no Mcandles API call
         if (
@@ -2159,6 +2282,7 @@ const copyFilteredTokensWithHATH = async () => {
       .then(() => {
         // Show check icon
         const btn = document.getElementById("copy-ath-btn");
+        if (!btn) return;
         const originalHTML = btn.innerHTML;
         btn.innerHTML = `<img src="${chrome.runtime.getURL("images/check.png")}" style="width: 16px; height: 16px;">`;
         setTimeout(() => {
