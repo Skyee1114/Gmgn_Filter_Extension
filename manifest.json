@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Gmgn Helper (SOL + BSC + Robinhood)",
-  "version": "1.0.2",
-  "description": "Enhanced GMGN platform helper for Solana, BSC, and Robinhood with optimized performance",
+  "name": "GMGN Filter Extension",
+  "version": "1.0.0",
+  "description": "Enhanced GMGN platform helper for Solana, BSC, Robinhood, HyperEVM, Arc, and Elysium with optimized performance",
   "permissions": [
     "scripting",
     "notifications",
@@ -11,17 +11,18 @@
     "storage"
   ],
   "host_permissions": [
+    "http://127.0.0.1:5055/*",
+    "http://localhost:5055/*",
     "https://gmgn.ai/sol/*",
     "https://gmgn.ai/bsc/*",
-    "https://gmgn.ai/robinhood/*"
+    "https://gmgn.ai/robinhood/*",
+    "https://gmgn.ai/hyperevm/*",
+    "https://gmgn.ai/arc/*",
+    "https://gmgn.ai/elysium/*"
   ],
-  "background": {
-    "service_worker": "background.js",
-    "type": "module"
-  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "GMGN Helper (SOL + BSC + Robinhood)"
+    "default_title": "GMGN Filter Extension"
   },
   "icons": {
     "16": "images/icon.png",
@@ -33,7 +34,10 @@
       "matches": [
         "https://gmgn.ai/sol/*",
         "https://gmgn.ai/bsc/*",
-        "https://gmgn.ai/robinhood/*"
+        "https://gmgn.ai/robinhood/*",
+        "https://gmgn.ai/hyperevm/*",
+        "https://gmgn.ai/arc/*",
+        "https://gmgn.ai/elysium/*"
       ],
       "js": [
         "utils.js",
@@ -43,6 +47,19 @@
         "styles.css"
       ],
       "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://gmgn.ai/sol/*",
+        "https://gmgn.ai/bsc/*",
+        "https://gmgn.ai/robinhood/*",
+        "https://gmgn.ai/hyperevm/*",
+        "https://gmgn.ai/arc/*",
+        "https://gmgn.ai/elysium/*"
+      ],
+      "js": ["page-bridge.js"],
+      "run_at": "document_end",
+      "world": "MAIN"
     }
   ],
   "web_accessible_resources": [
